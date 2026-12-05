@@ -1,6 +1,6 @@
 FLASHCTL1
-# generated 2026-12-04
-#UPD_FREE|1.4.1|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|متوفر الان الاصدار التالت متوفر فية رسم و تسليح السملات الارضية
+# generated 2026-12-05
+#UPD_FREE|1.4.1|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|تم إصدار تحديث جديد للبرنامج يتضمن تعديل طريقة كتابة وتحديد عدد الأسياخ في المتر داخل جميع ملفات الأداة.  🔹 بدلًا من الطريقة القديمة: 6Ø8  🔹 أصبحت الطريقة الجديدة: 10Ø/150mm
 C314-6F2D-4F32-1C38-7567|E|20270112|BA4F-958F-8707-68CB-CBAC
 5F96-7CB1-3A45-B6F1-5A0E|E|20261224|3624-6D95-75B1-CBB7-114F
 87D2-9E02-B9BB-2ED3-6723|S|20261224|D238-89D7-9329-4FAA-0E96
