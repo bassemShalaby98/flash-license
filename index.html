@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Reinforcement Suite — التحميل الرسمي والشرح</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg2: #0f172a;
+      --card: #162033;
+      --border: #25334a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0284c7;
+      --accent2: #38bdf8;
+      --green: #16a34a;
+      --green2: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #13223b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
+    .brand-title span { color: var(--accent2); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      cursor: pointer; transition: 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--accent2); background: #1e2d47; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 54px 0 40px; }
+    .logo-wrap {
+      width: 78px; height: 78px; margin: 0 auto 18px;
+      border-radius: 20px; background: linear-gradient(135deg, var(--accent), #0369a1);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 35px rgba(2, 132, 199, 0.35);
+    }
+    .ver-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent2); padding: 5px 14px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green2); display: inline-block; }
+    h1 { font-size: clamp(1.75rem, 3.6vw, 2.55rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .subtitle { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+
+    /* Download Box */
+    .dl-panel {
+      max-width: 680px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .dl-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 28px; border-radius: 12px; font-size: 1.05rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #0369a1); color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(2, 132, 199, 0.5); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 22px; border-radius: 12px; font-size: 0.98rem; font-weight: 600;
+      background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+      transition: 0.15s; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--red); background: #1c1926; }
+    .meta-row {
+      display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+      font-size: 0.85rem; color: var(--muted);
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .meta-row strong { color: var(--text); font-weight: 600; }
+    .release-notes {
+      margin-top: 14px; text-align: start; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      font-size: 0.88rem; color: var(--muted); display: none; white-space: pre-wrap;
+    }
+    .notes-toggle {
+      margin-top: 10px; background: none; border: none; color: var(--accent2);
+      font-size: 0.85rem; cursor: pointer; font-weight: 600;
+    }
+
+    /* Section */
+    section { padding: 34px 0; }
+    .sec-title { text-align: center; font-size: 1.45rem; font-weight: 700; margin-bottom: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-ico {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(2, 132, 199, 0.15); border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .step {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; position: relative;
+    }
+    .step-num {
+      display: inline-flex; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .step h4 { font-size: 1rem; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--muted); }
+    code { background: #1e293b; color: var(--accent2); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 0.86rem; }
+
+    /* Contact / Social Bar */
+    .social-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .soc-card {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 20px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      min-width: 215px; transition: 0.2s;
+    }
+    .soc-card:hover { transform: translateY(-2px); border-color: var(--accent2); }
+    .soc-txt strong { display: block; font-size: 0.95rem; }
+    .soc-txt span { font-size: 0.8rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 22px 0; margin-top: 26px;
+      text-align: center; color: var(--muted); font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0284c7"/><path d="M18 5L9 18H16L14 27L23 14H16Z" fill="#fff"/></svg>
+        <div class="brand-title">Flash <span>Reinforcement</span></div>
+      </div>
+      <div class="nav-actions">
+        <a class="pill-btn" href="https://github.com/bassemShalaby98/flash-license/releases" target="_blank" rel="noopener" data-ar="كل الإصدارات" data-en="All Releases">كل الإصدارات</a>
+        <button id="langBtn" class="pill-btn" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="logo-wrap">
+        <svg width="44" height="44" viewBox="0 0 32 32"><path d="M18 4L8 18H16L14 28L24 14H16Z" fill="#fff"/></svg>
+      </div>
+      <div class="ver-badge">
+        <span class="dot"></span>
+        <span id="verText" data-ar="أحدث إصدار: v1.5 — جاهز للتحميل" data-en="Latest Release: v1.5 — Ready to Download">أحدث إصدار: v1.5 — جاهز للتحميل</span>
+      </div>
+      <h1 data-ar="منظومة Flash Reinforcement الاحترافية للتسليح" data-en="Flash Reinforcement Suite + Built-in Flash AI">منظومة Flash Reinforcement الاحترافية للتسليح</h1>
+      <p class="subtitle" data-ar="حزمة متكاملة لأتمتة تفاصيل تسليح العناصر الإنشائية وشوب دروينج الأوتوكاد وجداول الحصر (BBS) والربط المباشر مع 2ASD والإكسل، مدعومة بمساعد Flash AI الذكي داخل أوتوكاد." data-en="Complete AutoCAD rebar detailing, shop drawings, live 2-way Excel tables, BBS, and 2ASD suite powered by the built-in Flash AI Assistant.">
+        حزمة متكاملة لأتمتة تفاصيل تسليح العناصر الإنشائية وشوب دروينج الأوتوكاد وجداول الحصر (BBS) والربط المباشر مع 2ASD والإكسل، مدعومة بمساعد Flash AI الذكي داخل أوتوكاد.
+      </p>
+
+      <div class="dl-panel">
+        <div class="dl-buttons">
+          <a id="dlBtn" class="btn-primary" href="https://github.com/bassemShalaby98/flash-license/releases/latest" target="_blank" rel="noopener">
+            <span>⬇</span>
+            <span id="dlBtnTxt" data-ar="تحميل أحدث إصدار الآن" data-en="Download Latest Installer">تحميل أحدث إصدار الآن</span>
+          </a>
+          <a class="btn-secondary" href="https://youtube.com/playlist?list=PLZ0wVAFU4JRI&si=3gaFK28DxsjpvFts" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M13 11.5L22 16L13 20.5Z" fill="#fff"/></svg>
+            <span data-ar="فيديوهات الشرح" data-en="Video Tutorials">فيديوهات الشرح</span>
+          </a>
+        </div>
+
+        <div class="meta-row">
+          <span><strong data-ar="الملف:" data-en="File:">الملف:</strong> <span id="assetName">Flash_Reinforcement_Setup_AllInOne.exe</span></span>
+          <span><strong data-ar="الحجم:" data-en="Size:">الحجم:</strong> <span id="assetSize">—</span></span>
+          <span><strong data-ar="التاريخ:" data-en="Updated:">التاريخ:</strong> <span id="assetDate">—</span></span>
+          <span><strong data-ar="التوافق:" data-en="AutoCAD:">التوافق:</strong> AutoCAD 2015 – 2027 (x64)</span>
+        </div>
+
+        <button id="notesBtn" class="notes-toggle" style="display:none" onclick="toggleNotes()" data-ar="عرض ملاحظات الإصدار ▼" data-en="Show Release Notes ▼">عرض ملاحظات الإصدار ▼</button>
+        <div id="releaseNotes" class="release-notes"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-ar="أبرز مميزات المنظومة" data-en="Key Capabilities">أبرز مميزات المنظومة</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-ico">🏗️</div>
+          <h3 data-ar="جميع العناصر الإنشائية" data-en="All Structural Elements">جميع العناصر الإنشائية</h3>
+          <p data-ar="الخوازيق، القواعد المنفصلة والمشتركة، الأعمدة والحوائط، السملات، الكمرات، الفلات سلاب، السوليد سلاب (مصري وأمريكي)، والسلالم." data-en="Piles, Footings, Columns & Walls, Grade Beams, Beams, Flat Slabs, Solid Slabs, and 1/2/3-Flight Stairs.">
+            الخوازيق، القواعد المنفصلة والمشتركة، الأعمدة والحوائط، السملات، الكمرات، الفلات سلاب، السوليد سلاب (مصري وأمريكي)، والسلالم.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-ico">⚡</div>
+          <h3 data-ar="مساعد Flash AI المدمج" data-en="Built-in Flash AI Assistant">مساعد Flash AI المدمج</h3>
+          <p data-ar="مساعد ذكي داخل أوتوكاد بالصوت والكتابة (عربي/إنجليزي) + دعم Codex وManus وAntigravity مع الفحص قبل التنفيذ." data-en="In-AutoCAD AI assistant with voice input, bilingual UI, preview-before-draw workflow, and MCP support.">
+            مساعد ذكي داخل أوتوكاد بالصوت والكتابة (عربي/إنجليزي) + دعم Codex وManus وAntigravity مع الفحص قبل التنفيذ.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-ico">📊</div>
+          <h3 data-ar="جداول حية مربوطة بالإكسل" data-en="Live 2-Way Excel Tables">جداول حية مربوطة بالإكسل</h3>
+          <p data-ar="رسم جدول قابل للتعديل داخل الأوتوكاد ومزامنته في الاتجاهين مع ملفات Excel بضغطة واحدة." data-en="Editable AutoCAD schedule tables automatically synced two-way with your Excel RFT workbooks.">
+            رسم جدول قابل للتعديل داخل الأوتوكاد ومزامنته في الاتجاهين مع ملفات Excel بضغطة واحدة.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-ico">📑</div>
+          <h3 data-ar="تفريد BBS وتحويل 2ASD" data-en="BBS & 2ASD Conversion">تفريد BBS وتحويل 2ASD</h3>
+          <p data-ar="استخراج جداول تفريد الحديد وتصديرها للإكسل وفحص أطوال +12م وتعديل الوصلات وتحويل الأسياخ مباشرة لـ ASD." data-en="One-click Bar Bending Schedules, >12m lap-splice management, Excel export, and direct conversion to Autodesk ASD.">
+            استخراج جداول تفريد الحديد وتصديرها للإكسل وفحص أطوال +12م وتعديل الوصلات وتحويل الأسياخ مباشرة لـ ASD.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-ico">🖨️</div>
+          <h3 data-ar="الفيوبورتات والطباعة المجمّعة" data-en="Smart Viewports & Batch PDF">الفيوبورتات والطباعة المجمّعة</h3>
+          <p data-ar="إنشاء وضبط فيوبورتات اللوحات بدقة 1:1 على الفريمات وطباعة جميع اللوحات إلى PDF دفعة واحدة." data-en="1:1 matched layout viewports over drawing frames and automated batch PDF plotting.">
+            إنشاء وضبط فيوبورتات اللوحات بدقة 1:1 على الفريمات وطباعة جميع اللوحات إلى PDF دفعة واحدة.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-ico">🛡️</div>
+          <h3 data-ar="تثبيت بضغطة واحدة" data-en="One-Click All-In-One Setup">تثبيت بضغطة واحدة</h3>
+          <p data-ar="ملف تثبيت واحد يجهز الإضافات، شيتات الإكسل، القوالب، والربون داخل أوتوكاد تلقائياً بدون إعدادات معقدة." data-en="Single installer automatically configures the AutoCAD bundle, ribbon, Excel templates, and AI bridge.">
+            ملف تثبيت واحد يجهز الإضافات، شيتات الإكسل، القوالب، والربون داخل أوتوكاد تلقائياً بدون إعدادات معقدة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-ar="خطوات التشغيل السريع" data-en="Quick Start in 3 Steps">خطوات التشغيل السريع</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4 data-ar="أغلق AutoCAD وثبّت الحزمة" data-en="Close AutoCAD & Run Setup">أغلق AutoCAD وثبّت الحزمة</h4>
+          <p data-ar="قم بتحميل ملف التثبيت وتشغيله ثم اضغط Install / Update Now." data-en="Download the installer above, run it, and click Install / Update Now.">
+            قم بتحميل ملف التثبيت وتشغيله ثم اضغط <strong>Install / Update Now</strong>.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4 data-ar="افتح AutoCAD واختر الأداة" data-en="Open AutoCAD & Launch">افتح AutoCAD واختر الأداة</h4>
+          <p data-ar="اكتب FP لفتح لوحة الأوامر المصورة، أو FLASHAI لفتح المساعد الذكي." data-en="Type FP for the Flash Panel or FLASHAI to open the built-in AI assistant.">
+            اكتب <code>FP</code> لفتح لوحة الأوامر المصورة، أو <code>FLASHAI</code> لفتح المساعد الذكي.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4 data-ar="التفعيل والدعم الفني" data-en="Activation & Support">التفعيل والدعم الفني</h4>
+          <p data-ar="اكتب FLASHLICENSE لإرسال كود الجهاز مباشرة عبر واتساب أو بدء التجربة." data-en="Type FLASHLICENSE to activate, start your free trial, or message support.">
+            اكتب <code>FLASHLICENSE</code> لإرسال كود الجهاز مباشرة عبر واتساب أو بدء التجربة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-ar="التواصل والشروحات الرسمية" data-en="Official Links & Support">التواصل والشروحات الرسمية</h2>
+      <div class="social-grid">
+        <a class="soc-card" href="https://wa.me/201031093895" target="_blank" rel="noopener">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="15.5" r="13.5" fill="#25d366"/><path d="M6 28L8.4 21.8L13 25.6Z" fill="#25d366"/><path d="M12.2 10.2C11.9 9.5 11.6 9.5 11.2 9.5H10.4C10 9.5 9.4 9.7 9 10.2C8.5 10.7 7.5 11.7 7.5 13.7C7.5 15.7 9 17.7 9.2 18C9.4 18.3 12 22.4 16.2 24C19.6 25.3 20.3 25.1 21 25C21.8 24.9 23.4 24 23.8 23C24.2 22 24.2 21.2 24.1 21C24 20.8 23.6 20.7 23.1 20.4C22.6 20.1 20.1 18.9 19.6 18.7C19.1 18.5 18.8 18.4 18.4 18.9C18 19.4 17.1 20.5 16.8 20.8C16.5 21.1 16.2 21.2 15.7 20.9C15.2 20.6 13.5 20.1 11.5 18.3C10 16.9 9 15.2 8.7 14.7C8.4 14.2 8.7 13.9 9 13.6C9.2 13.4 9.5 13 9.8 12.7C10.1 12.4 10.2 12.1 10.4 11.8C10.6 11.4 10.5 11.1 10.3 10.8C10.1 10.5 9.3 8.5 8.9 7.6Z" fill="#fff" transform="translate(1.5,1) scale(0.92)"/></svg>
+          <div class="soc-txt">
+            <strong data-ar="واتساب الدعم والتفعيل" data-en="WhatsApp Support">واتساب الدعم والتفعيل</strong>
+            <span>+20 103 109 3895</span>
+          </div>
+        </a>
+        <a class="soc-card" href="https://youtube.com/playlist?list=PLZ0wVAFU4JRI&si=3gaFK28DxsjpvFts" target="_blank" rel="noopener">
+          <svg width="32" height="32" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="5.5" fill="#ff0000"/><path d="M13 11.5L22 16L13 20.5Z" fill="#fff"/></svg>
+          <div class="soc-txt">
+            <strong data-ar="قائمة شرح يوتيوب" data-en="YouTube Tutorials">قائمة شرح يوتيوب</strong>
+            <span data-ar="شروحات كاملة خطوة بخطوة" data-en="Full Step-by-Step Playlist">شروحات كاملة خطوة بخطوة</span>
+          </div>
+        </a>
+        <a class="soc-card" href="https://www.facebook.com/profile.php?id=61597156171476" target="_blank" rel="noopener">
+          <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#1877f2"/><path d="M18.2 28V17.4H21.6L22.2 13.4H18.2V11C18.2 9.8 18.6 9 20.3 9H22.4V5.4C21.8 5.3 20.4 5.2 18.9 5.2C15.5 5.2 13.4 7.2 13.4 10.6V13.4H10V17.4H13.4V28Z" fill="#fff"/></svg>
+          <div class="soc-txt">
+            <strong data-ar="صفحة الفيسبوك" data-en="Facebook Page">صفحة الفيسبوك</strong>
+            <span data-ar="التحديثات والأخبار" data-en="News & Updates">التحديثات والأخبار</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Flash Reinforcement Suite — AutoCAD Structural Detailing &amp; AI Automation
+    </div>
+  </footer>
+
+  <script>
+    var LANG = "ar";
+    var LATEST_TAG = "v1.5";
+
+    function applyLang() {
+      document.documentElement.lang = LANG;
+      document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = LANG === "ar" ? "EN" : "عربي";
+      var els = document.querySelectorAll("[data-ar][data-en]");
+      for (var i = 0; i < els.length; i++) {
+        els[i].textContent = els[i].getAttribute("data-" + LANG);
+      }
+      updateVerLabel();
+    }
+
+    function updateVerLabel() {
+      var el = document.getElementById("verText");
+      el.textContent = LANG === "ar"
+        ? "أحدث إصدار: " + LATEST_TAG + " — جاهز للتحميل"
+        : "Latest Release: " + LATEST_TAG + " — Ready to Download";
+    }
+
+    function toggleLang() {
+      LANG = LANG === "ar" ? "en" : "ar";
+      applyLang();
+    }
+
+    function toggleNotes() {
+      var box = document.getElementById("releaseNotes");
+      var btn = document.getElementById("notesBtn");
+      var open = box.style.display === "block";
+      box.style.display = open ? "none" : "block";
+      btn.textContent = open
+        ? (LANG === "ar" ? "عرض ملاحظات الإصدار ▼" : "Show Release Notes ▼")
+        : (LANG === "ar" ? "إخفاء ملاحظات الإصدار ▲" : "Hide Release Notes ▲");
+    }
+
+    function loadLatestRelease() {
+      var url = "https://api.github.com/repos/bassemShalaby98/flash-license/releases/latest";
+      fetch(url)
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data) return;
+          if (data.tag_name) {
+            LATEST_TAG = data.tag_name;
+            updateVerLabel();
+          }
+          if (data.published_at) {
+            document.getElementById("assetDate").textContent = data.published_at.slice(0, 10);
+          }
+          var assets = data.assets || [];
+          var picked = null;
+          for (var i = 0; i < assets.length; i++) {
+            var nm = (assets[i].name || "").toLowerCase();
+            if (nm.endsWith(".exe")) { picked = assets[i]; break; }
+          }
+          if (!picked) {
+            for (var j = 0; j < assets.length; j++) {
+              var nm2 = (assets[j].name || "").toLowerCase();
+              if (nm2.endsWith(".zip") || nm2.endsWith(".rar")) { picked = assets[j]; break; }
+            }
+          }
+          if (picked) {
+            document.getElementById("dlBtn").href = picked.browser_download_url;
+            document.getElementById("assetName").textContent = picked.name;
+            if (picked.size) {
+              document.getElementById("assetSize").textContent = (picked.size / (1024 * 1024)).toFixed(2) + " MB";
+            }
+          } else if (data.html_url) {
+            document.getElementById("dlBtn").href = data.html_url;
+          }
+          if (data.body && data.body.trim()) {
+            document.getElementById("releaseNotes").textContent = data.body.trim();
+            document.getElementById("notesBtn").style.display = "inline-block";
+          }
+        })
+        .catch(function() {});
+    }
+
+    loadLatestRelease();
+  </script>
+</body>
+</html>
