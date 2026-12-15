@@ -414,6 +414,11 @@
           if (picked) {
             document.getElementById("dlBtn").href = picked.browser_download_url;
             document.getElementById("assetName").textContent = picked.name;
+            // Release date never changes when the file is re-uploaded; show the file's own upload date (Cairo time)
+            if (picked.updated_at) {
+              document.getElementById("assetDate").textContent =
+                new Date(picked.updated_at).toLocaleDateString("sv-SE", { timeZone: "Africa/Cairo" });
+            }
             if (picked.size) {
               document.getElementById("assetSize").textContent = (picked.size / (1024 * 1024)).toFixed(2) + " MB";
             }
