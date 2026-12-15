@@ -230,7 +230,7 @@
       </div>
       <div class="ver-badge">
         <span class="dot"></span>
-        <span id="verText" data-ar="أحدث إصدار: v1.5 — جاهز للتحميل" data-en="Latest Release: v1.5 — Ready to Download">أحدث إصدار: v1.5 — جاهز للتحميل</span>
+        <span id="verText" data-ar="أحدث إصدار: v1.6 — جاهز للتحميل" data-en="Latest Release: v1.6 — Ready to Download">أحدث إصدار: v1.6 — جاهز للتحميل</span>
       </div>
       <h1 data-ar="منظومة Flash Reinforcement الاحترافية للتسليح" data-en="Flash Reinforcement Suite + Built-in Flash AI">منظومة Flash Reinforcement الاحترافية للتسليح</h1>
       <p class="subtitle" data-ar="حزمة متكاملة لأتمتة تفاصيل تسليح العناصر الإنشائية وشوب دروينج الأوتوكاد وجداول الحصر (BBS) والربط المباشر مع 2ASD والإكسل، مدعومة بمساعد Flash AI الذكي داخل أوتوكاد." data-en="Complete AutoCAD rebar detailing, shop drawings, live 2-way Excel tables, BBS, and 2ASD suite powered by the built-in Flash AI Assistant.">
@@ -351,7 +351,7 @@
 
   <script>
     var LANG = "ar";
-    var LATEST_TAG = "v1.5";
+    var LATEST_TAG = "v1.6";
 
     function applyLang() {
       document.documentElement.lang = LANG;
@@ -393,7 +393,7 @@
         .then(function(data) {
           if (!data) return;
           if (data.tag_name) {
-            LATEST_TAG = data.tag_name;
+            if (/^v\d/.test(data.tag_name)) LATEST_TAG = data.tag_name;
             updateVerLabel();
           }
           if (data.published_at) {
