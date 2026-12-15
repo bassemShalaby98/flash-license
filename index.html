@@ -140,6 +140,19 @@
       color: var(--green2); font-weight: 800;
     }
 
+    /* Section tagline + CTA */
+    .sec-sub {
+      text-align: center; max-width: 740px; margin: -12px auto 24px;
+      color: var(--accent2); font-size: 1.05rem; font-weight: 600;
+    }
+    .cta-wrap {
+      margin-top: 30px; text-align: center;
+      background: linear-gradient(135deg, rgba(2,132,199,0.12), rgba(56,189,248,0.06));
+      border: 1px solid rgba(56,189,248,0.3); border-radius: 16px; padding: 26px 20px;
+    }
+    .cta-line { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .step {
@@ -291,6 +304,7 @@
 
     <section>
       <h2 class="sec-title" data-ar="إمكانيات الأداة" data-en="What Flash Can Do">إمكانيات الأداة</h2>
+      <p class="sec-sub" data-ar="كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري." data-en="Everything your structural office needs in one tool — faster work, higher accuracy, consultant-ready output.">كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري.</p>
       <div class="grid">
         <div class="card">
           <div class="card-ico">🏢</div>
@@ -304,7 +318,7 @@
         </div>
         <div class="card">
           <div class="card-ico">🎯</div>
-          <h3 data-ar="دقة تقلّل الأخطاء" data-en="Accuracy that cuts errors">دقة تقلّل الأخطاء</h3>
+          <h3 data-ar="دقة تحميك من الأخطاء المكلّفة" data-en="Accuracy that saves you from costly errors">دقة تحميك من الأخطاء المكلّفة</h3>
           <p data-ar="جداول تسليح متعددة المناسيب مربوطة بالإكسل؛ تعديل في مكان واحد ينعكس على اللوحة فورًا، فلا تعارض بين الجدول والرسم." data-en="Multi-level, Excel-driven rebar tables; edit once and it reflects on the drawing instantly — no mismatch between schedule and detail.">جداول تسليح متعددة المناسيب مربوطة بالإكسل؛ تعديل في مكان واحد ينعكس على اللوحة فورًا، فلا تعارض بين الجدول والرسم.</p>
         </div>
         <div class="card">
@@ -336,6 +350,20 @@
           <div class="card-ico">🚀</div>
           <h3 data-ar="تبدأ خلال دقائق" data-en="Up and running in minutes">تبدأ خلال دقائق</h3>
           <p data-ar="ملف تثبيت واحد يجهّز كل شيء: الإضافات، الربون، شيتات الإكسل، والمساعد الذكي — دون إعدادات معقدة." data-en="A single installer sets up everything: the bundle, ribbon, Excel sheets, and the AI assistant — no complex configuration.">ملف تثبيت واحد يجهّز كل شيء: الإضافات، الربون، شيتات الإكسل، والمساعد الذكي — دون إعدادات معقدة.</p>
+        </div>
+      </div>
+
+      <div class="cta-wrap">
+        <div class="cta-line" data-ar="جرّب Flash Reinforcement بنفسك وشوف الفرق من أول لوحة." data-en="Try Flash Reinforcement yourself — see the difference from your very first sheet.">جرّب Flash Reinforcement بنفسك وشوف الفرق من أول لوحة.</div>
+        <div class="cta-buttons">
+          <a class="btn-primary" href="https://github.com/bassemShalaby98/flash-license/releases/latest" target="_blank" rel="noopener">
+            <span>⬇</span>
+            <span data-ar="حمّل وابدأ الآن" data-en="Download & Start Now">حمّل وابدأ الآن</span>
+          </a>
+          <a class="btn-secondary" href="https://wa.me/201031093895" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 32 32"><circle cx="16" cy="15.5" r="13.5" fill="#25d366"/><path d="M6 28L8.4 21.8L13 25.6Z" fill="#25d366"/><path d="M12.2 10.2C11.9 9.5 11.6 9.5 11.2 9.5H10.4C10 9.5 9.4 9.7 9 10.2C8.5 10.7 7.5 11.7 7.5 13.7C7.5 15.7 9 17.7 9.2 18C9.4 18.3 12 22.4 16.2 24C19.6 25.3 20.3 25.1 21 25C21.8 24.9 23.4 24 23.8 23C24.2 22 24.2 21.2 24.1 21C24 20.8 23.6 20.7 23.1 20.4C22.6 20.1 20.1 18.9 19.6 18.7C19.1 18.5 18.8 18.4 18.4 18.9C18 19.4 17.1 20.5 16.8 20.8C16.5 21.1 16.2 21.2 15.7 20.9C15.2 20.6 13.5 20.1 11.5 18.3C10 16.9 9 15.2 8.7 14.7C8.4 14.2 8.7 13.9 9 13.6C9.2 13.4 9.5 13 9.8 12.7C10.1 12.4 10.2 12.1 10.4 11.8C10.6 11.4 10.5 11.1 10.3 10.8C10.1 10.5 9.3 8.5 8.9 7.6Z" fill="#fff" transform="translate(1.5,1) scale(0.92)"/></svg>
+            <span data-ar="اطلب نسختك عبر واتساب" data-en="Get Your Copy on WhatsApp">اطلب نسختك عبر واتساب</span>
+          </a>
         </div>
       </div>
     </section>
