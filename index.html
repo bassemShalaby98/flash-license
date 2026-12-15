@@ -153,6 +153,22 @@
     .cta-line { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
     .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
+    /* Command reference (collapsible) */
+    .cmd-wrap { max-width: 880px; margin: 0 auto; }
+    .cmd-group { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+    .cmd-group > summary {
+      cursor: pointer; padding: 14px 18px; font-weight: 700; color: #fff;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .cmd-group > summary:hover { background: #1b2740; }
+    .cmd-group > summary::-webkit-details-marker { display: none; }
+    .cmd-group > summary::after { content: "▼"; color: var(--accent2); font-size: 0.72rem; transition: transform 0.2s; }
+    .cmd-group[open] > summary::after { transform: rotate(180deg); }
+    .cmd-count { color: var(--accent2); font-size: 0.85rem; font-weight: 600; }
+    .cmd-list { padding: 2px 18px 14px; }
+    .cmd-item { padding: 8px 0; border-top: 1px dashed var(--border); font-size: 0.9rem; color: var(--muted); }
+    .cmd-item code { margin-inline-end: 8px; }
+
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .step {
@@ -392,6 +408,165 @@
             اكتب <code>FLASHLICENSE</code> لإرسال كود الجهاز مباشرة عبر واتساب أو بدء التجربة.
           </p>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title" data-ar="دليل أوامر Flash" data-en="Flash Command Reference">دليل أوامر Flash</h2>
+      <p class="sec-sub" data-ar="أكثر من 70 أمرًا جاهزًا داخل أوتوكاد — اكتب الأمر ليُنفَّذ فورًا." data-en="70+ ready commands inside AutoCAD — type a command to run it instantly.">أكثر من 70 أمرًا جاهزًا داخل أوتوكاد — اكتب الأمر ليُنفَّذ فورًا.</p>
+      <div class="cmd-wrap">
+
+        <details class="cmd-group">
+          <summary><span>الأعمدة والحوائط والكور</span><span class="cmd-count">٢ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>COLUMNRFT</code> تسليح الأعمدة والحوائط والكور</div>
+            <div class="cmd-item"><code>COLUMNREACT</code> تحديث تسليح العمود من الجدول</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>القواعد والخوازيق</span><span class="cmd-count">٤ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>FOOTINGRFT</code> تسليح القواعد (منفصلة/مشتركة/غير منتظمة)</div>
+            <div class="cmd-item"><code>FOOTINGREACT</code> تحديث تسليح القاعدة من الجدول</div>
+            <div class="cmd-item"><code>PILE</code> تسليح الخوازيق</div>
+            <div class="cmd-item"><code>PILEREACT</code> تحديث تسليح الخازوق</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>السملات والشدات</span><span class="cmd-count">٣ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>SMELL</code> تسليح سملة</div>
+            <div class="cmd-item"><code>ALLSMELL</code> تسليح كل السملات دفعة واحدة</div>
+            <div class="cmd-item"><code>TIESCAN</code> فحص وقراءة الشدات</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>الكمرات</span><span class="cmd-count">٨ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>BEAMALL</code> تسليح كل الكمرات</div>
+            <div class="cmd-item"><code>BEAMHORIZONTAL</code> تسليح الكمرات الأفقية</div>
+            <div class="cmd-item"><code>BEAMSLOPED</code> تسليح الكمرات المائلة</div>
+            <div class="cmd-item"><code>BEAMSTAIR</code> تسليح كمرات السلالم</div>
+            <div class="cmd-item"><code>BEAMREACT</code> تحديث تسليح الكمرة من الجدول</div>
+            <div class="cmd-item"><code>BEAMSCAN</code> مسح وقراءة الكمرات</div>
+            <div class="cmd-item"><code>BEAMNAMES</code> تسمية الكمرات</div>
+            <div class="cmd-item"><code>BEAMTXTJOIN</code> دمج نصوص الكمرات</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>البلاطات</span><span class="cmd-count">٧ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>SLABBAR</code> تسليح البلاطات</div>
+            <div class="cmd-item"><code>SLABREACT</code> تحديث تسليح البلاطة</div>
+            <div class="cmd-item"><code>SLABXL</code> ربط البلاطة بالإكسل</div>
+            <div class="cmd-item"><code>SLABZONE</code> تقسيم مناطق البلاطة</div>
+            <div class="cmd-item"><code>SOLIDSLABREACT</code> تحديث السوليد سلاب</div>
+            <div class="cmd-item"><code>SOLIDBENDING</code> ثني حديد السوليد سلاب</div>
+            <div class="cmd-item"><code>SOLIDAMERICAN</code> سوليد سلاب بالطريقة الأمريكية</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>السلالم</span><span class="cmd-count">٥ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>STAIRBAR1FLIGHT</code> سلم قلبة واحدة</div>
+            <div class="cmd-item"><code>STAIRBAR2FLIGHT</code> سلم قلبتين</div>
+            <div class="cmd-item"><code>STAIRBAR3FLIGHT</code> سلم ثلاث قلبات</div>
+            <div class="cmd-item"><code>STAIRREACT</code> تحديث تسليح السلم</div>
+            <div class="cmd-item"><code>STAIRCLEAN</code> تنظيف رسم السلم</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>رسم وتعديل الأسياخ</span><span class="cmd-count">١٨ أمرًا</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>DRAWREBAR</code> رسم سيخ</div>
+            <div class="cmd-item"><code>DRAWPREBAR</code> رسم سيخ مُجهّز مسبقًا</div>
+            <div class="cmd-item"><code>DRAWSTIRRUP</code> رسم كانة</div>
+            <div class="cmd-item"><code>DRAWCHAIR</code> رسم كرسي حديد</div>
+            <div class="cmd-item"><code>DRAWCROSSTIE</code> رسم كروس تاي</div>
+            <div class="cmd-item"><code>REBAREDIT</code> تعديل سيخ</div>
+            <div class="cmd-item"><code>REBARDIST</code> توزيع الأسياخ</div>
+            <div class="cmd-item"><code>MULTIPLYBARS</code> تكرار الأسياخ</div>
+            <div class="cmd-item"><code>RELINKBARS</code> إعادة ربط الأسياخ</div>
+            <div class="cmd-item"><code>RENUMBERBARS</code> إعادة ترقيم الأسياخ</div>
+            <div class="cmd-item"><code>FINDBAR</code> البحث عن سيخ</div>
+            <div class="cmd-item"><code>SYMBOL</code> رمز/علامة السيخ</div>
+            <div class="cmd-item"><code>SYMBOLAUTO</code> رموز تلقائية للأسياخ</div>
+            <div class="cmd-item"><code>BAREND</code> ضبط نهاية السيخ عند الوش</div>
+            <div class="cmd-item"><code>LAPSPLICE</code> وصلات الحديد (الأوفرلاب)</div>
+            <div class="cmd-item"><code>CLOSEAERA</code> إغلاق منطقة التسليح</div>
+            <div class="cmd-item"><code>SHOWNODESCR</code> إظهار الأسياخ بدون وصف</div>
+            <div class="cmd-item"><code>SHOWDESCRNOBAR</code> إظهار الوصف بدون سيخ</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>التفاعلات والكانات</span><span class="cmd-count">٢ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>REACT</code> تحديث عام للرسم من الجدول</div>
+            <div class="cmd-item"><code>STIRRUPREACT</code> تحديث الكانات</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>تفريد الحديد والحصر (BBS)</span><span class="cmd-count">٣ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>DRAWBBS</code> رسم جدول تفريد الحديد</div>
+            <div class="cmd-item"><code>BBSREACT</code> تحديث جدول التفريد</div>
+            <div class="cmd-item"><code>BBSXL</code> تصدير التفريد إلى الإكسل</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>الجداول والإكسل والنصوص</span><span class="cmd-count">٤ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>SYNCTABLE</code> مزامنة الجدول مع الإكسل</div>
+            <div class="cmd-item"><code>SYNCLABELS</code> مزامنة اللابلز</div>
+            <div class="cmd-item"><code>TXTTBL</code> تحويل النص إلى جدول</div>
+            <div class="cmd-item"><code>EXPORTTEXTLIVE</code> تصدير النصوص الحية</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>اللوحات والطباعة</span><span class="cmd-count">٢ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>DRAWVIEWPORT</code> إنشاء وضبط الفيوبورت</div>
+            <div class="cmd-item"><code>PRINTALLDRAWING</code> طباعة كل اللوحات PDF</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>المساعد الذكي Flash AI</span><span class="cmd-count">٤ أوامر</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>FLASHAI</code> فتح المساعد الذكي</div>
+            <div class="cmd-item"><code>FAI</code> اختصار فتح المساعد الذكي</div>
+            <div class="cmd-item"><code>FLASHCODEX</code> تشغيل المساعد عبر Codex</div>
+            <div class="cmd-item"><code>FAICODEX</code> ربط الذكاء الاصطناعي بـ Codex</div>
+          </div>
+        </details>
+
+        <details class="cmd-group">
+          <summary><span>اللوحة والقوائم والترخيص</span><span class="cmd-count">١١ أمرًا</span></summary>
+          <div class="cmd-list">
+            <div class="cmd-item"><code>FP</code> اختصار لوحة الأوامر المصورة</div>
+            <div class="cmd-item"><code>FLASHPANEL</code> لوحة الأوامر المصورة</div>
+            <div class="cmd-item"><code>FLASHMENU</code> قائمة فلاش</div>
+            <div class="cmd-item"><code>FLASHRIBBON</code> ريبون فلاش</div>
+            <div class="cmd-item"><code>FLASHEXCEL</code> تشغيل محرك الإكسل</div>
+            <div class="cmd-item"><code>FLASHLICENSE</code> التفعيل والترخيص</div>
+            <div class="cmd-item"><code>FLASHRELINK</code> إعادة ربط الملفات</div>
+            <div class="cmd-item"><code>FLASHVIDEOS</code> فيديوهات الشرح</div>
+            <div class="cmd-item"><code>FLASHWA</code> تواصل واتساب</div>
+            <div class="cmd-item"><code>FLASHFB</code> صفحة الفيسبوك</div>
+            <div class="cmd-item"><code>FLASHKEY</code> الاختصارات والمفاتيح</div>
+          </div>
+        </details>
+
       </div>
     </section>
 
