@@ -205,20 +205,8 @@
       border-top: 1px solid var(--border); padding: 22px 0; margin-top: 26px;
       text-align: center; color: var(--muted); font-size: 0.84rem;
     }
-    /* Ribbon command reference */
-    .ribbon-img-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #f5f7fa; padding: 8px; margin-bottom: 20px; -webkit-overflow-scrolling: touch; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
-    .ribbon-img-wrap img { display: block; min-width: 900px; width: 100%; height: auto; border-radius: 6px; }
-    .ribbon-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 0 0 24px; }
-    .cmd-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .cg { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .cg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .cg-head b { color: var(--accent2); font-size: 0.98rem; }
-    .cg-head span { color: var(--muted); font-size: 0.78rem; }
-    .cg-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: 0.88rem; line-height: 1.5; }
-    .cg-row + .cg-row { border-top: 1px dashed var(--border); }
-    .cg-row code { background: #0f1a2e; border: 1px solid var(--border); color: var(--accent2); padding: 1px 7px; border-radius: 6px; font-size: 0.76rem; font-family: Consolas, monospace; white-space: nowrap; flex-shrink: 0; }
-    .cg-row .lbl { color: var(--text); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
-    .cg-row .d { color: var(--muted); }
+    /* Command guide infographic */
+    .cmd-guide-img { display: block; width: 100%; height: auto; border-radius: 12px; }
   </style>
 </head>
 <body>
@@ -346,7 +334,7 @@
 
     <section>
       <h2 class="sec-title" data-ar="إمكانيات الأداة" data-en="What Flash Can Do">إمكانيات الأداة</h2>
-      <p class="sec-sub" data-ar="واجهة تبويب Flash Reinforcement داخل أوتوكاد — وشرح سريع (سطر لكل أمر) لأكثر من 70 أمرًا." data-en="The Flash Reinforcement ribbon tab in AutoCAD — with a quick one-line note for 70+ commands.">واجهة تبويب Flash Reinforcement داخل أوتوكاد — وشرح سريع (سطر لكل أمر) لأكثر من 70 أمرًا.</p>
+      <p class="sec-sub" data-ar="كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري." data-en="Everything your structural office needs in one tool — faster work, higher accuracy, consultant-ready output.">كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري.</p>
       <div class="grid">
         <div class="card">
           <div class="card-ico">🏢</div>
@@ -397,144 +385,7 @@
     </section>
 
     <section>
-      <h2 class="sec-title" data-ar="دليل أوامر Flash" data-en="Flash Command Reference">دليل أوامر Flash</h2>
-      <p class="sec-sub" data-ar="أكثر من 70 أمرًا جاهزًا داخل أوتوكاد — اكتب الأمر ليُنفَّذ فورًا." data-en="70+ ready commands inside AutoCAD — type a command to run it instantly.">أكثر من 70 أمرًا جاهزًا داخل أوتوكاد — اكتب الأمر ليُنفَّذ فورًا.</p>
-      <div class="ribbon-img-wrap">
-        <img src="images/flash_ribbon.png" alt="Flash Reinforcement ribbon tab in AutoCAD" loading="lazy">
-      </div>
-      <p class="ribbon-hint">تبويب Flash Reinforcement داخل أوتوكاد — وتحته شرح سريع (سطر واحد) لكل أمر، مرتّب بنفس مجموعات الريبون.</p>
-
-      <div class="cmd-groups">
-
-        <div class="cg">
-          <div class="cg-head"><b>P&amp;F&amp;C</b><span>الأعمدة والقواعد والخوازيق</span></div>
-          <div class="cg-row"><code>COLUMNRFT</code><span class="d">تسليح الأعمدة والحوائط والكور</span></div>
-          <div class="cg-row"><code>COLUMNREACT</code><span class="d">تحديث تسليح العمود من الجدول</span></div>
-          <div class="cg-row"><code>FOOTINGRFT</code><span class="d">تسليح القواعد (منفصلة/مشتركة/غير منتظمة)</span></div>
-          <div class="cg-row"><code>FOOTINGREACT</code><span class="d">تحديث تسليح القاعدة من الجدول</span></div>
-          <div class="cg-row"><code>PILE</code><span class="d">تسليح الخوازيق</span></div>
-          <div class="cg-row"><code>PILEREACT</code><span class="d">تحديث تسليح الخازوق</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Beams</b><span>الكمرات</span></div>
-          <div class="cg-row"><code>BEAMHORIZONTAL</code><span class="d">تسليح الكمرات الأفقية</span></div>
-          <div class="cg-row"><code>BEAMSLOPED</code><span class="d">تسليح الكمرات المائلة</span></div>
-          <div class="cg-row"><code>BEAMSTAIR</code><span class="d">تسليح كمرات السلالم</span></div>
-          <div class="cg-row"><code>BEAMALL</code><span class="d">تسليح كل الكمرات دفعة واحدة</span></div>
-          <div class="cg-row"><code>BEAMSCAN</code><span class="d">مسح وقراءة الكمرات</span></div>
-          <div class="cg-row"><code>BEAMREACT</code><span class="d">تحديث تسليح الكمرة من الجدول</span></div>
-          <div class="cg-row"><code>BEAMNAMES</code><span class="d">تسمية الكمرات</span></div>
-          <div class="cg-row"><code>BEAMTXTJOIN</code><span class="d">دمج نصوص الكمرات</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Ground Beams</b><span>السملات والشدات</span></div>
-          <div class="cg-row"><code>SMELL</code><span class="d">تسليح سملة</span></div>
-          <div class="cg-row"><code>ALLSMELL</code><span class="d">تسليح كل السملات دفعة واحدة</span></div>
-          <div class="cg-row"><code>TIESCAN</code><span class="d">فحص وقراءة الشدات/السملات</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Slabs</b><span>البلاطات</span></div>
-          <div class="cg-row"><code>SLABBAR</code><span class="d">تسليح البلاطات</span></div>
-          <div class="cg-row"><code>SOLIDBENDING</code><span class="d">ثني حديد السوليد سلاب</span></div>
-          <div class="cg-row"><code>SOLIDAMERICAN</code><span class="d">سوليد سلاب بالطريقة الأمريكية</span></div>
-          <div class="cg-row"><code>SLABREACT</code><span class="d">تحديث تسليح البلاطة</span></div>
-          <div class="cg-row"><code>SLABXL</code><span class="d">ربط البلاطة بالإكسل</span></div>
-          <div class="cg-row"><code>SOLIDSLABREACT</code><span class="d">تحديث السوليد سلاب</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Stairs</b><span>السلالم</span></div>
-          <div class="cg-row"><code>STAIRBAR1FLIGHT</code><span class="d">سلم قلبة واحدة</span></div>
-          <div class="cg-row"><code>STAIRBAR2FLIGHT</code><span class="d">سلم قلبتين</span></div>
-          <div class="cg-row"><code>STAIRBAR3FLIGHT</code><span class="d">سلم ثلاث قلبات</span></div>
-          <div class="cg-row"><code>STAIRREACT</code><span class="d">تحديث تسليح السلم</span></div>
-          <div class="cg-row"><code>STAIRCLEAN</code><span class="d">تنظيف رسم السلم</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Bars / Details</b><span>رسم الأسياخ والتفاصيل</span></div>
-          <div class="cg-row"><code>DRAWREBAR</code><span class="d">رسم سيخ</span></div>
-          <div class="cg-row"><code>DRAWPREBAR</code><span class="d">رسم سيخ مُجهّز مسبقًا</span></div>
-          <div class="cg-row"><code>DRAWSTIRRUP</code><span class="d">رسم كانة</span></div>
-          <div class="cg-row"><code>DRAWCHAIR</code><span class="d">رسم كرسي حديد</span></div>
-          <div class="cg-row"><code>DRAWCROSSTIE</code><span class="d">رسم كروس تاي</span></div>
-          <div class="cg-row"><code>SYMBOL</code><span class="d">رمز/علامة السيخ</span></div>
-          <div class="cg-row"><code>SYMBOLAUTO</code><span class="d">رموز تلقائية للأسياخ</span></div>
-          <div class="cg-row"><code>CLOSEAERA</code><span class="d">إغلاق منطقة التسليح</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Bar Tools</b><span>أدوات الأسياخ</span></div>
-          <div class="cg-row"><code>RENUMBERBARS</code><span class="d">إعادة ترقيم الأسياخ</span></div>
-          <div class="cg-row"><code>FINDBAR</code><span class="d">البحث عن سيخ</span></div>
-          <div class="cg-row"><code>MULTIPLYBARS</code><span class="d">تكرار الأسياخ</span></div>
-          <div class="cg-row"><code>SHOWNODESCR</code><span class="d">إظهار الأسياخ بدون وصف (No Description)</span></div>
-          <div class="cg-row"><code>SHOWDESCRNOBAR</code><span class="d">إظهار الوصف بدون سيخ (Description No Bar)</span></div>
-          <div class="cg-row"><code>REBAREDIT</code><span class="d">تعديل سيخ</span></div>
-          <div class="cg-row"><code>RELINKBARS</code><span class="d">إعادة ربط الأسياخ</span></div>
-          <div class="cg-row"><code>LAPSPLICE</code><span class="d">وصلات الحديد (الأوفرلاب)</span></div>
-          <div class="cg-row"><code>BAREND</code><span class="d">ضبط نهاية السيخ عند الوش</span></div>
-          <div class="cg-row"><code>REBARDIST</code><span class="d">توزيع الأسياخ</span></div>
-          <div class="cg-row"><code>STIRRUPREACT</code><span class="d">تحديث الكانات</span></div>
-          <div class="cg-row"><span class="lbl">Flash to ASD</span><span class="d">— تصدير/ربط التسليح مع برنامج 2ASD</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Update</b><span>التحديث</span></div>
-          <div class="cg-row"><code>REACT</code><span class="d">تحديث عام للرسم كله من الجدول (Update All)</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Bar Schedule</b><span>جدول تفريد الحديد (BBS)</span></div>
-          <div class="cg-row"><code>DRAWBBS</code><span class="d">رسم جدول تفريد الحديد</span></div>
-          <div class="cg-row"><code>BBSREACT</code><span class="d">تحديث جدول التفريد</span></div>
-          <div class="cg-row"><code>BBSXL</code><span class="d">تصدير التفريد إلى الإكسل</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Helper Tools</b><span>أدوات مساعدة</span></div>
-          <div class="cg-row"><code>SLABZONE</code><span class="d">تقسيم مناطق البلاطة (Slab Zones)</span></div>
-          <div class="cg-row"><code>EXPORTTEXTLIVE</code><span class="d">تصدير النصوص الحية (Export Text)</span></div>
-          <div class="cg-row"><code>TXTTBL</code><span class="d">تحويل النص إلى جدول (Text Table)</span></div>
-          <div class="cg-row"><code>DRAWVIEWPORT</code><span class="d">إنشاء وضبط الفيوبورت (Viewport)</span></div>
-          <div class="cg-row"><code>PRINTALLDRAWING</code><span class="d">طباعة كل اللوحات PDF</span></div>
-          <div class="cg-row"><code>SYNCTABLE</code><span class="d">مزامنة الجدول مع الإكسل</span></div>
-          <div class="cg-row"><code>SYNCLABELS</code><span class="d">مزامنة اللابلز</span></div>
-          <div class="cg-row"><span class="lbl">Area Poly</span><span class="d">— رسم بوليلاين حول المساحة/المنطقة</span></div>
-          <div class="cg-row"><span class="lbl">Clipboard Fix</span><span class="d">— إصلاح مشاكل النسخ واللصق</span></div>
-          <div class="cg-row"><span class="lbl">Text Coords</span><span class="d">— استخراج إحداثيات النصوص</span></div>
-          <div class="cg-row"><span class="lbl">Text Count</span><span class="d">— عدّ النصوص المختارة</span></div>
-          <div class="cg-row"><span class="lbl">Arabic Text Fix</span><span class="d">— إصلاح اتجاه النص العربي</span></div>
-          <div class="cg-row"><span class="lbl">Sum Texts</span><span class="d">— جمع القيم الرقمية للنصوص</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>Flash</b><span>فلاش والمساعد الذكي</span></div>
-          <div class="cg-row"><code>FLASHAI</code><span class="d">فتح المساعد الذكي داخل أوتوكاد (Flash AI)</span></div>
-          <div class="cg-row"><code>FAI</code><span class="d">اختصار فتح المساعد الذكي</span></div>
-          <div class="cg-row"><code>FLASHCODEX</code><span class="d">تشغيل المساعد عبر Codex</span></div>
-          <div class="cg-row"><code>FAICODEX</code><span class="d">ربط الذكاء الاصطناعي بـ Codex</span></div>
-        </div>
-
-        <div class="cg">
-          <div class="cg-head"><b>عام</b><span>اللوحة والقوائم والترخيص</span></div>
-          <div class="cg-row"><code>FP</code><span class="d">اختصار لوحة الأوامر المصورة</span></div>
-          <div class="cg-row"><code>FLASHPANEL</code><span class="d">لوحة الأوامر المصورة</span></div>
-          <div class="cg-row"><code>FLASHMENU</code><span class="d">قائمة فلاش</span></div>
-          <div class="cg-row"><code>FLASHRIBBON</code><span class="d">إظهار ريبون فلاش</span></div>
-          <div class="cg-row"><code>FLASHEXCEL</code><span class="d">تشغيل محرك الإكسل</span></div>
-          <div class="cg-row"><code>FLASHLICENSE</code><span class="d">التفعيل والترخيص</span></div>
-          <div class="cg-row"><code>FLASHRELINK</code><span class="d">إعادة ربط الملفات</span></div>
-          <div class="cg-row"><code>FLASHVIDEOS</code><span class="d">فيديوهات الشرح</span></div>
-          <div class="cg-row"><code>FLASHWA</code><span class="d">تواصل واتساب</span></div>
-          <div class="cg-row"><code>FLASHFB</code><span class="d">صفحة الفيسبوك</span></div>
-          <div class="cg-row"><code>FLASHKEY</code><span class="d">الاختصارات والمفاتيح</span></div>
-        </div>
-
-      </div>
+      <img class="cmd-guide-img" src="images/commands_guide.webp" width="1752" height="2336" alt="دليل أوامر Flash Reinforcement في AutoCAD" loading="lazy">
     </section>
   </main>
 
