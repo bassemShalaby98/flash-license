@@ -266,54 +266,6 @@
     </section>
 
     <section>
-      <h2 class="sec-title" data-ar="الجديد في الإصدار v1.5" data-en="What's New in v1.5">الجديد في الإصدار v1.5</h2>
-      <div class="card wn-card">
-        <div class="card-ico">🚀</div>
-        <div class="wn-intro">تحديث Flash Reinforcement Suite v1.5 — الجيل الذكي المتكامل<span>(Flash AI + دعم جميع وكلاء الذكاء الاصطناعي)</span></div>
-
-        <div class="wn-sec">
-          <h3>١ · أداة Flash AI المدمجة داخل الأوتوكاد (<code>FLASHAI</code> / <code>FAI</code>)</h3>
-          <ul class="wn-list">
-            <li>مساعد هندسي ذكي مدمج يعمل مباشرة داخل نافذة الأوتوكاد بدون نقرات يدوية (<code>Zero-Click</code>) مع شريط أسئلة تفاعلي (<code>[Q]</code>) وأزرار سريعة لعناصر المشروع والمكتب الفني.</li>
-            <li>دعم نماذج متعددة: يدعم Google Gemini (أحدث نماذج <code>Gemini 4</code> مع التبديل التلقائي الاحتياطي عند الضغط)، وOpenAI، وأي مزود متوافق مع OpenAI (Ollama / الخوادم المحلية).</li>
-            <li>عين ثانية للمهندس: قراءة ملاحظات اللوحة الإنشائية تلقائياً (الغطاء الخرساني، طول الوصلات <code>Ld</code>، إجهاد الخرسانة، سمك العادية، وعدد الأدوار)، والتنبيه الاستباقي على أي نواقص أو أخطاء هندسية قبل الرسم.</li>
-          </ul>
-        </div>
-
-        <div class="wn-sec">
-          <h3>٢ · دعم كامل لجميع برامج ووكلاء الذكاء الاصطناعي عبر MCP (<code>FlashMcpBridge</code>)</h3>
-          <ul class="wn-list">
-            <li>ربط مباشر وآمن مع جميع وكلاء الذكاء الاصطناعي الداعمين لبروتوكول MCP:
-              <ul class="wn-sub">
-                <li>Antigravity (إعداد تلقائي عبر حزمة الإضافة).</li>
-                <li>OpenAI Codex (إعداد بضغطة واحدة عبر أمر <code>FAICODEX</code> / <code>FLASHCODEX</code>).</li>
-                <li>Claude Desktop وCursor وأي وكيل AI متوافق مع MCP.</li>
-              </ul>
-            </li>
-            <li>أمر فحص الاتصال السريع <code>FAICHECK</code> للتأكد من جاهزية الأوتوكاد والترخيص وملفات الإكسل والوكلاء في ثوانٍ.</li>
-          </ul>
-        </div>
-
-        <div class="wn-sec">
-          <h3>٣ · مسح وقراءة اللوحات والجداول آلياً + ربط ثنائي الاتجاه مع الإكسل والكاد</h3>
-          <ul class="wn-list">
-            <li>استخراج الجداول الحقيقية من اللوحة (العربية والإنجليزية وخطوط <code>SHX</code> القديمة) وكتابتها في شيتات الإكسل الرسمية مع استبدال أي بيانات قديمة تلقائياً.</li>
-            <li>جداول كاد تفاعلية (<code>FLASH-TBL-*</code>): رسم جدول أوتوكاد <code>ACAD_TABLE</code> فوق اللوحة مربوط ثنائياً بالـ <code>.xlsx</code> (<code>SYNCTABLE</code>) مع تقريب الشاشة تلقائياً (<code>Auto-Zoom</code>) فور إنشائه.</li>
-            <li>منهجية المرحلتين الآمنة (<code>SCAN</code> ثم <code>DRAW</code>):
-              <ul class="wn-sub">
-                <li>الأعمدة والحوائط والأكوار (<code>SCAN_COLUMN</code> → <code>AUTOPILOT_COLUMN</code>): ربط مسقط الأعمدة بمسقط القواعد لتحديد سمك القاعدة تحت كل عمود، تقسيم النماذج الفرعية تلقائياً، وتثبيت قيم الحوائط والأكوار بكامل ارتفاع المبنى.</li>
-                <li>القواعد المنفصلة والمشتركة (<code>SCAN_FOOTING</code> → <code>AUTOPILOT_FOOTING</code>): عزل جدول القواعد من داخل البلوكات، إغلاق خطوط القواعد المفتوحة آلياً، وربط كل قاعدة بالأعمدة المحصورة بداخلها مع رسم أشاير الأعمدة بالقطاعات.</li>
-                <li>البلاطات السولد والفلات سلاب (<code>SCAN_SOLID</code> / <code>SCAN_SLAB</code>): استخراج البواكي والكوابيل والشوك وفتح المناور والتهبيطات (<code>ANSI31</code>)، ودعم الطريقتين المصرية والأمريكية، ووصلات الدروب بانل والطول المتغير (<code>Taper</code>).</li>
-                <li>الكمرات والسملات والسلالم والخوازيق (<code>AUTOPILOT_BEAM</code> / <code>AUTOPILOT_SMELL</code> / <code>SCAN_STAIR</code> / <code>AUTOPILOT_PILE</code>): فحص النواقص والتكرار قبل الرسم والتحكم الكامل في الأدوار المتكررة.</li>
-                <li>أدوات المكتب الفني والجودة: استخراج <code>BBS</code> تلقائياً، فحص وتقسيم الأسياخ الأطول من <code>12 م</code> (<code>LAPSPLICE_AUTO</code> / <code>SHIFT_SLAB_LAPS_AUTO</code>)، فحص الجودة (<code>QA_AUDIT</code>)، توليد الفيوبورتات والطباعة المجمعة، والتصدير الآمن إلى <code>2ASD</code>.</li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
       <h2 class="sec-title" data-ar="إمكانيات الأداة" data-en="What Flash Can Do">إمكانيات الأداة</h2>
       <p class="sec-sub" data-ar="كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري." data-en="Everything your structural office needs in one tool — faster work, higher accuracy, consultant-ready output.">كل ما يحتاجه مكتبك الإنشائي في أداة واحدة — شغل أسرع، أدق، وبمظهر يرضي الاستشاري.</p>
       <div class="grid">
