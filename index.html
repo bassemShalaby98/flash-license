@@ -128,17 +128,37 @@
     .card p { font-size: 0.9rem; color: var(--muted); }
 
     /* What's New panel */
-    .wn-card { max-width: 860px; margin: 0 auto; }
+    .wn-card { max-width: 900px; margin: 0 auto; }
     .wn-list { list-style: none; }
-    .wn-list li {
+    .wn-list > li {
       position: relative; padding: 9px 0; padding-inline-start: 28px;
       border-bottom: 1px dashed var(--border); color: var(--muted); font-size: 0.93rem;
     }
-    .wn-list li:last-child { border-bottom: none; }
-    .wn-list li::before {
-      content: "✓"; position: absolute; inset-inline-start: 0; top: 9px;
+    .wn-list > li:last-child { border-bottom: none; }
+    .wn-list > li::before {
+      content: "✓"; position: absolute; inset-inline-start: 0; top: 11px;
       color: var(--green2); font-weight: 800;
     }
+    .wn-intro {
+      font-size: 1.14rem; font-weight: 800; color: #fff; text-align: center;
+      margin-bottom: 4px; line-height: 1.55;
+    }
+    .wn-intro span { display: block; margin-top: 5px; color: var(--accent2); font-size: 0.9rem; font-weight: 600; }
+    .wn-sec { margin-top: 20px; }
+    .wn-sec > h3 {
+      font-size: 1.04rem; color: var(--accent2); font-weight: 700;
+      margin-bottom: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .wn-sub { list-style: none; margin: 7px 0 2px; padding: 0; }
+    .wn-sub > li {
+      position: relative; padding: 5px 0; padding-inline-start: 20px;
+      font-size: 0.87rem; color: var(--muted);
+    }
+    .wn-sub > li::before {
+      content: "◂"; position: absolute; inset-inline-start: 0; top: 6px;
+      color: var(--accent2); font-size: 0.66rem;
+    }
+    .wn-card code { font-size: 0.82rem; }
 
     /* Section tagline + CTA */
     .sec-sub {
@@ -257,16 +277,48 @@
     <section>
       <h2 class="sec-title" data-ar="الجديد في الإصدار v1.5" data-en="What's New in v1.5">الجديد في الإصدار v1.5</h2>
       <div class="card wn-card">
-        <div class="card-ico">🆕</div>
-        <ul class="wn-list">
-          <li data-ar="حماية رسومات المستخدم: الأداة تتحقق قبل أي عملية ولا تحذف البولي لاين التي رسمها المستخدم (فحص الـ handles + منع الحذف)." data-en="User-drawing protection: the tool verifies before every operation and never deletes polylines you drew (handle checks + no-delete safeguards).">حماية رسومات المستخدم: الأداة تتحقق قبل أي عملية ولا تحذف البولي لاين التي رسمها المستخدم (فحص الـ handles + منع الحذف).</li>
-          <li data-ar="القواعد غير المنتظمة: دمج كنتور القاعدة المكوّنة من خطوط منفصلة لرسم القواعد على شكل L بشكل صحيح." data-en="Irregular footings: disjoint boundary lines are unified into one contour so L-shaped footings detail correctly.">القواعد غير المنتظمة: دمج كنتور القاعدة المكوّنة من خطوط منفصلة لرسم القواعد على شكل L بشكل صحيح.</li>
-          <li data-ar="نقطة بداية تفصيلة القاعدة تم نقلها أسفل إطار المعاينة لتفادي التداخل." data-en="The footing detail now starts below the preview frame to avoid overlap.">نقطة بداية تفصيلة القاعدة تم نقلها أسفل إطار المعاينة لتفادي التداخل.</li>
-          <li data-ar="معاينة المراجعة (FLASH-PREVIEW) تظل ظاهرة حتى يمسحها المستخدم بنفسه." data-en="The review preview (FLASH-PREVIEW) now stays on screen until you clear it yourself.">معاينة المراجعة (FLASH-PREVIEW) تظل ظاهرة حتى يمسحها المستخدم بنفسه.</li>
-          <li data-ar="تحسين مساعد Flash AI للكمرات والسملات: إزالة سؤال تكثيف الكانات الخاطئ/المكرر، تصحيح العناوين (Ld والدمج)، وإضافة الأسئلة الناقصة (Ld للحديد الجانبي، نهاية السيخ عند وش العمود، سُمك ورفرفة الخرسانة العادية)." data-en="Smarter Flash AI for beams & grade beams: removed a wrong/duplicate stirrup-spacing question, fixed mislabeled titles (Ld, merge), and added the missing prompts (side-bar Ld, bar-end face, plain-concrete thickness & projection).">تحسين مساعد Flash AI للكمرات والسملات: إزالة سؤال تكثيف الكانات الخاطئ/المكرر، تصحيح العناوين (Ld والدمج)، وإضافة الأسئلة الناقصة (Ld للحديد الجانبي، نهاية السيخ عند وش العمود، سُمك ورفرفة الخرسانة العادية).</li>
-          <li data-ar="تحسين ثبات قراءة صفوف الإكسل عند استيراد الجداول." data-en="More robust parsing of Excel rows when importing tables.">تحسين ثبات قراءة صفوف الإكسل عند استيراد الجداول.</li>
-          <li data-ar="إصدار v1.5 محمي ومشفّر بالكامل وجاهز للعميل." data-en="Fully protected & encrypted v1.5 release, ready for customers.">إصدار v1.5 محمي ومشفّر بالكامل وجاهز للعميل.</li>
-        </ul>
+        <div class="card-ico">🚀</div>
+        <div class="wn-intro">تحديث Flash Reinforcement Suite v1.5 — الجيل الذكي المتكامل<span>(Flash AI + دعم جميع وكلاء الذكاء الاصطناعي)</span></div>
+
+        <div class="wn-sec">
+          <h3>١ · أداة Flash AI المدمجة داخل الأوتوكاد (<code>FLASHAI</code> / <code>FAI</code>)</h3>
+          <ul class="wn-list">
+            <li>مساعد هندسي ذكي مدمج يعمل مباشرة داخل نافذة الأوتوكاد بدون نقرات يدوية (<code>Zero-Click</code>) مع شريط أسئلة تفاعلي (<code>[Q]</code>) وأزرار سريعة لعناصر المشروع والمكتب الفني.</li>
+            <li>دعم نماذج متعددة: يدعم Google Gemini (أحدث نماذج <code>Gemini 4</code> مع التبديل التلقائي الاحتياطي عند الضغط)، وOpenAI، وأي مزود متوافق مع OpenAI (Ollama / الخوادم المحلية).</li>
+            <li>عين ثانية للمهندس: قراءة ملاحظات اللوحة الإنشائية تلقائياً (الغطاء الخرساني، طول الوصلات <code>Ld</code>، إجهاد الخرسانة، سمك العادية، وعدد الأدوار)، والتنبيه الاستباقي على أي نواقص أو أخطاء هندسية قبل الرسم.</li>
+          </ul>
+        </div>
+
+        <div class="wn-sec">
+          <h3>٢ · دعم كامل لجميع برامج ووكلاء الذكاء الاصطناعي عبر MCP (<code>FlashMcpBridge</code>)</h3>
+          <ul class="wn-list">
+            <li>ربط مباشر وآمن مع جميع وكلاء الذكاء الاصطناعي الداعمين لبروتوكول MCP:
+              <ul class="wn-sub">
+                <li>Antigravity (إعداد تلقائي عبر حزمة الإضافة).</li>
+                <li>OpenAI Codex (إعداد بضغطة واحدة عبر أمر <code>FAICODEX</code> / <code>FLASHCODEX</code>).</li>
+                <li>Claude Desktop وCursor وأي وكيل AI متوافق مع MCP.</li>
+              </ul>
+            </li>
+            <li>أمر فحص الاتصال السريع <code>FAICHECK</code> للتأكد من جاهزية الأوتوكاد والترخيص وملفات الإكسل والوكلاء في ثوانٍ.</li>
+          </ul>
+        </div>
+
+        <div class="wn-sec">
+          <h3>٣ · مسح وقراءة اللوحات والجداول آلياً + ربط ثنائي الاتجاه مع الإكسل والكاد</h3>
+          <ul class="wn-list">
+            <li>استخراج الجداول الحقيقية من اللوحة (العربية والإنجليزية وخطوط <code>SHX</code> القديمة) وكتابتها في شيتات الإكسل الرسمية مع استبدال أي بيانات قديمة تلقائياً.</li>
+            <li>جداول كاد تفاعلية (<code>FLASH-TBL-*</code>): رسم جدول أوتوكاد <code>ACAD_TABLE</code> فوق اللوحة مربوط ثنائياً بالـ <code>.xlsx</code> (<code>SYNCTABLE</code>) مع تقريب الشاشة تلقائياً (<code>Auto-Zoom</code>) فور إنشائه.</li>
+            <li>منهجية المرحلتين الآمنة (<code>SCAN</code> ثم <code>DRAW</code>):
+              <ul class="wn-sub">
+                <li>الأعمدة والحوائط والأكوار (<code>SCAN_COLUMN</code> → <code>AUTOPILOT_COLUMN</code>): ربط مسقط الأعمدة بمسقط القواعد لتحديد سمك القاعدة تحت كل عمود، تقسيم النماذج الفرعية تلقائياً، وتثبيت قيم الحوائط والأكوار بكامل ارتفاع المبنى.</li>
+                <li>القواعد المنفصلة والمشتركة (<code>SCAN_FOOTING</code> → <code>AUTOPILOT_FOOTING</code>): عزل جدول القواعد من داخل البلوكات، إغلاق خطوط القواعد المفتوحة آلياً، وربط كل قاعدة بالأعمدة المحصورة بداخلها مع رسم أشاير الأعمدة بالقطاعات.</li>
+                <li>البلاطات السولد والفلات سلاب (<code>SCAN_SOLID</code> / <code>SCAN_SLAB</code>): استخراج البواكي والكوابيل والشوك وفتح المناور والتهبيطات (<code>ANSI31</code>)، ودعم الطريقتين المصرية والأمريكية، ووصلات الدروب بانل والطول المتغير (<code>Taper</code>).</li>
+                <li>الكمرات والسملات والسلالم والخوازيق (<code>AUTOPILOT_BEAM</code> / <code>AUTOPILOT_SMELL</code> / <code>SCAN_STAIR</code> / <code>AUTOPILOT_PILE</code>): فحص النواقص والتكرار قبل الرسم والتحكم الكامل في الأدوار المتكررة.</li>
+                <li>أدوات المكتب الفني والجودة: استخراج <code>BBS</code> تلقائياً، فحص وتقسيم الأسياخ الأطول من <code>12 م</code> (<code>LAPSPLICE_AUTO</code> / <code>SHIFT_SLAB_LAPS_AUTO</code>)، فحص الجودة (<code>QA_AUDIT</code>)، توليد الفيوبورتات والطباعة المجمعة، والتصدير الآمن إلى <code>2ASD</code>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -380,33 +432,6 @@
             <svg width="20" height="20" viewBox="0 0 32 32"><circle cx="16" cy="15.5" r="13.5" fill="#25d366"/><path d="M6 28L8.4 21.8L13 25.6Z" fill="#25d366"/><path d="M12.2 10.2C11.9 9.5 11.6 9.5 11.2 9.5H10.4C10 9.5 9.4 9.7 9 10.2C8.5 10.7 7.5 11.7 7.5 13.7C7.5 15.7 9 17.7 9.2 18C9.4 18.3 12 22.4 16.2 24C19.6 25.3 20.3 25.1 21 25C21.8 24.9 23.4 24 23.8 23C24.2 22 24.2 21.2 24.1 21C24 20.8 23.6 20.7 23.1 20.4C22.6 20.1 20.1 18.9 19.6 18.7C19.1 18.5 18.8 18.4 18.4 18.9C18 19.4 17.1 20.5 16.8 20.8C16.5 21.1 16.2 21.2 15.7 20.9C15.2 20.6 13.5 20.1 11.5 18.3C10 16.9 9 15.2 8.7 14.7C8.4 14.2 8.7 13.9 9 13.6C9.2 13.4 9.5 13 9.8 12.7C10.1 12.4 10.2 12.1 10.4 11.8C10.6 11.4 10.5 11.1 10.3 10.8C10.1 10.5 9.3 8.5 8.9 7.6Z" fill="#fff" transform="translate(1.5,1) scale(0.92)"/></svg>
             <span data-ar="اطلب نسختك عبر واتساب" data-en="Get Your Copy on WhatsApp">اطلب نسختك عبر واتساب</span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="sec-title" data-ar="خطوات التشغيل السريع" data-en="Quick Start in 3 Steps">خطوات التشغيل السريع</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h4 data-ar="أغلق AutoCAD وثبّت الحزمة" data-en="Close AutoCAD & Run Setup">أغلق AutoCAD وثبّت الحزمة</h4>
-          <p data-ar="قم بتحميل ملف التثبيت وتشغيله ثم اضغط Install / Update Now." data-en="Download the installer above, run it, and click Install / Update Now.">
-            قم بتحميل ملف التثبيت وتشغيله ثم اضغط <strong>Install / Update Now</strong>.
-          </p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h4 data-ar="افتح AutoCAD واختر الأداة" data-en="Open AutoCAD & Launch">افتح AutoCAD واختر الأداة</h4>
-          <p data-ar="اكتب FP لفتح لوحة الأوامر المصورة، أو FLASHAI لفتح المساعد الذكي." data-en="Type FP for the Flash Panel or FLASHAI to open the built-in AI assistant.">
-            اكتب <code>FP</code> لفتح لوحة الأوامر المصورة، أو <code>FLASHAI</code> لفتح المساعد الذكي.
-          </p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h4 data-ar="التفعيل والدعم الفني" data-en="Activation & Support">التفعيل والدعم الفني</h4>
-          <p data-ar="اكتب FLASHLICENSE لإرسال كود الجهاز مباشرة عبر واتساب أو بدء التجربة." data-en="Type FLASHLICENSE to activate, start your free trial, or message support.">
-            اكتب <code>FLASHLICENSE</code> لإرسال كود الجهاز مباشرة عبر واتساب أو بدء التجربة.
-          </p>
         </div>
       </div>
     </section>
