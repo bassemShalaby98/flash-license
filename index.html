@@ -127,6 +127,19 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #fff; }
     .card p { font-size: 0.9rem; color: var(--muted); }
 
+    /* Pricing — fiery gold theme */
+    #pricing .sec-title { color: #ffc766; }
+    #pricing .sec-sub { color: #ff9e2c; }
+    #pricing .card { border-color: rgba(245, 158, 11, 0.40); background: linear-gradient(160deg, rgba(245, 158, 11, 0.10), var(--card) 60%); }
+    #pricing .card:hover { border-color: #f59e0b; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.18); }
+    #pricing .card-ico { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); }
+    .price-gold {
+      background: linear-gradient(90deg, #ffe08a, #ff9000, #ff4d00);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: #ff8c00;
+      text-shadow: 0 0 18px rgba(255, 128, 0, 0.25);
+    }
+
     /* What's New panel */
     .wn-card { max-width: 900px; margin: 0 auto; }
     .wn-list { list-style: none; }
@@ -306,19 +319,19 @@
         <div class="card">
           <div class="card-ico">💻</div>
           <h3 data-ar="تفعيل جهاز واحد" data-en="Single device">تفعيل جهاز واحد</h3>
-          <p style="font-size:1.6rem;font-weight:800;color:var(--accent2);margin:10px 0 2px" data-ar="3,000 جنيه" data-en="3,000 EGP">3,000 جنيه</p>
+          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="3,000 جنيه" data-en="3,000 EGP">3,000 جنيه</p>
           <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="للجهاز الواحد" data-en="per device">للجهاز الواحد</p>
         </div>
         <div class="card">
           <div class="card-ico">🖥️</div>
           <h3 data-ar="تفعيل جهازين" data-en="Two devices">تفعيل جهازين</h3>
-          <p style="font-size:1.6rem;font-weight:800;color:var(--accent2);margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
+          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
           <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="للتفعيل الثاني — الجهاز الأول 3,000 جنيه" data-en="second activation — first device 3,000 EGP">للتفعيل الثاني — الجهاز الأول 3,000 جنيه</p>
         </div>
         <div class="card">
           <div class="card-ico">🏢</div>
           <h3 data-ar="3 أجهزة أو أكثر" data-en="3 devices or more">3 أجهزة أو أكثر</h3>
-          <p style="font-size:1.6rem;font-weight:800;color:var(--accent2);margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
+          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
           <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="لكل جهاز" data-en="per device">لكل جهاز</p>
         </div>
       </div>
