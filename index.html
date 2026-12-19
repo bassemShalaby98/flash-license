@@ -231,6 +231,14 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       font-size: 0.89rem; color: #e2e8f0; font-weight: 600;
     }
+    .trial-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .trial-btn-sec {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; font-weight: 700;
+      background: var(--bg2); color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.35); white-space: nowrap; transition: 0.2s;
+    }
+    .trial-btn-sec:hover { border-color: var(--accent2); color: #fff; }
     .trust-note {
       text-align: center; margin-top: 10px; font-size: 0.85rem; color: var(--muted);
     }
@@ -387,7 +395,7 @@
         <span data-ar="المتصفح لا يدعم تشغيل الفيديو." data-en="Your browser does not support the video.">المتصفح لا يدعم تشغيل الفيديو.</span>
       </video>
     </section>
-    <section style="text-align: center">
+    <section id="download" style="text-align: center">
       <div class="dl-panel">
         <div class="dl-buttons">
           <a id="dlBtn" class="btn-primary" href="https://github.com/bassemShalaby98/flash-license/releases/latest" target="_blank" rel="noopener">
@@ -460,10 +468,13 @@
       </div>
       <div class="trial-banner">
         <div>
-          <h3 data-ar="🚀 لسه متردد قبل التفعيل؟" data-en="🚀 Still deciding before activating?">🚀 لسه متردد قبل التفعيل؟</h3>
-          <p data-ar="جرّب الأداة مجاناً لمدة 3 أيام (مربوطة بالـ ID) أو احجز ديمو لايف 10 دقائق على لوحة من شغلك الفعلي." data-en="Try Flash Reinforcement free for 3 days (ID-locked) or book a 10-minute live demo on your own drawing.">جرّب الأداة مجاناً لمدة 3 أيام (مربوطة بالـ ID) أو احجز ديمو لايف 10 دقائق على لوحة من شغلك الفعلي.</p>
+          <h3 data-ar="🚀 جرّب الأداة بنفسك قبل الشراء — 25 أمر تجريبي مجاناً!" data-en="🚀 Try It Yourself First — 25 Free Trial Commands!">🚀 جرّب الأداة بنفسك قبل الشراء — 25 أمر تجريبي مجاناً!</h3>
+          <p data-ar="حمّل الأداة وفعّل التجربة مباشرة على جهازك لتختبر أي 25 أمر على لوحاتك الفعلية قبل الشراء — بدون أي التزام." data-en="Download the suite and activate the trial right on your PC to test any 25 commands on your real drawings before buying.">حمّل الأداة وفعّل التجربة مباشرة على جهازك لتختبر أي 25 أمر على لوحاتك الفعلية قبل الشراء — بدون أي التزام.</p>
         </div>
-        <a id="ctaTrial" class="trial-btn" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="اطلب التجربة المجانية عبر واتساب" data-en="Request Free Trial on WhatsApp">اطلب التجربة المجانية عبر واتساب</a>
+        <div class="trial-actions">
+          <a class="trial-btn" href="#download" data-ar="⬇ حمّل وابدأ التجربة الآن" data-en="⬇ Download &amp; Start Free Trial">⬇ حمّل وابدأ التجربة الآن</a>
+          <a id="ctaTrial" class="trial-btn-sec" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="استفسر عبر واتساب" data-en="Ask on WhatsApp">استفسر عبر واتساب</a>
+        </div>
       </div>
       <p class="pay-note" data-ar="💳 طرق الدفع المتاحة: InstaPay • البنك الأهلي المصري • تحويل بنكي دولي (IBAN) — تُرسل بيانات التحويل على واتساب فور تأكيد الباقة والـ ID." data-en="💳 Payment methods: InstaPay • National Bank of Egypt • International Bank Transfer (IBAN) — transfer details are sent on WhatsApp upon confirming your plan &amp; device ID.">💳 طرق الدفع المتاحة: InstaPay • البنك الأهلي المصري • تحويل بنكي دولي (IBAN) — تُرسل بيانات التحويل على واتساب فور تأكيد الباقة والـ ID.</p>
       <p class="trust-note" data-ar="متوافق مع AutoCAD 2015–2027 (x64) • تفعيل فوري بعد تأكيد الدفع • دعم مباشر عبر واتساب: +20 103 109 3895" data-en="Compatible with AutoCAD 2015–2027 (x64) • Instant activation after payment • Direct WhatsApp support: +20 103 109 3895">متوافق مع AutoCAD 2015–2027 (x64) • تفعيل فوري بعد تأكيد الدفع • دعم مباشر عبر واتساب: +20 103 109 3895</p>
@@ -517,12 +528,12 @@
         quarter: "السلام عليكم، عايز أشترك في باقة مشروع (3 شهور — " + (isUsd ? "$30" : "1,500 جنيه") + ") لبرنامج Flash Reinforcement.",
         lifetime: "السلام عليكم، عايز أطلب تفعيل مدى الحياة (جهاز واحد — " + (isUsd ? "$60" : "3,000 جنيه") + ") لبرنامج Flash Reinforcement.",
         office: "السلام عليكم، عايز عرض سعر لباقة المكاتب والشركات (3 أجهزة أو أكثر — " + (isUsd ? "$50/جهاز" : "2,500 جنيه/جهاز") + ") لبرنامج Flash Reinforcement.",
-        trial: "السلام عليكم، عايز أطلب التجربة المجانية 3 أيام / ديمو لايف لبرنامج Flash Reinforcement."
+        trial: "السلام عليكم، عندي استفسار عن تجربة الـ 25 أمر المجانية / حابب أشوف ديمو سريع لبرنامج Flash Reinforcement."
       } : {
         quarter: "Hello, I would like to order the 3-Month Project Plan (" + (isUsd ? "$30 USD" : "1,500 EGP") + ") for Flash Reinforcement.",
         lifetime: "Hello, I would like to order the Lifetime License (" + (isUsd ? "$60 USD" : "3,000 EGP") + ") for Flash Reinforcement.",
         office: "Hello, I would like an Office/Team quote for 3+ devices (" + (isUsd ? "$50 USD/device" : "2,500 EGP/device") + ") of Flash Reinforcement.",
-        trial: "Hello, I would like to request a 3-day free trial / live demo of Flash Reinforcement."
+        trial: "Hello, I have a question about the 25 free trial commands / would like a quick demo of Flash Reinforcement."
       };
       var map = { ctaQuarter: msgs.quarter, ctaLifetime: msgs.lifetime, ctaOffice: msgs.office, ctaTrial: msgs.trial };
       for (var id in map) {
