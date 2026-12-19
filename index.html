@@ -130,14 +130,109 @@
     /* Pricing — fiery gold theme */
     #pricing .sec-title { color: #ffc766; }
     #pricing .sec-sub { color: #ff9e2c; }
-    #pricing .card { border-color: rgba(245, 158, 11, 0.40); background: linear-gradient(160deg, rgba(245, 158, 11, 0.10), var(--card) 60%); }
-    #pricing .card:hover { border-color: #f59e0b; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.18); }
+    .curr-toggle {
+      display: inline-flex; gap: 4px; padding: 4px;
+      background: var(--bg2); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; margin: 0 auto 22px;
+    }
+    .curr-wrap { text-align: center; }
+    .curr-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 18px; border-radius: 9px; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: 0.2s; font-family: inherit;
+    }
+    .curr-btn:hover { color: #fff; }
+    .curr-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    #pricing .card {
+      position: relative; display: flex; flex-direction: column;
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.08), var(--card) 62%);
+      padding: 22px 20px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    #pricing .card:hover {
+      border-color: #f59e0b; transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.2);
+    }
+    #pricing .card.featured {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.18), var(--card) 65%);
+      box-shadow: 0 14px 36px rgba(245, 158, 11, 0.22);
+    }
+    .plan-badge {
+      position: absolute; top: -13px; inset-inline-start: 50%;
+      transform: translateX(50%);
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      color: #fff; font-size: 0.78rem; font-weight: 800;
+      padding: 4px 14px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+    }
+    html[dir="ltr"] .plan-badge { transform: translateX(-50%); }
     #pricing .card-ico { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); }
     .price-gold {
       background: linear-gradient(90deg, #ffe08a, #ff9000, #ff4d00);
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; color: #ff8c00;
       text-shadow: 0 0 18px rgba(255, 128, 0, 0.25);
+      font-size: 1.9rem; font-weight: 800; margin: 10px 0 2px; line-height: 1.25;
+    }
+    .plan-note { font-size: 0.88rem; color: var(--muted); margin: 0 0 14px; min-height: 22px; }
+    .plan-features {
+      list-style: none; padding: 12px 0 0; margin: 0 0 18px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.25); flex: 1;
+    }
+    .plan-features li {
+      position: relative; padding: 5px 0; padding-inline-start: 22px;
+      font-size: 0.89rem; color: #cbd5e1;
+    }
+    .plan-features li::before {
+      content: "✓"; position: absolute; inset-inline-start: 0; top: 5px;
+      color: var(--green2); font-weight: 800;
+    }
+    .plan-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 10px;
+      font-size: 0.94rem; font-weight: 700; text-align: center;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #ffe08a; transition: 0.2s;
+    }
+    .plan-cta:hover { background: rgba(245, 158, 11, 0.26); border-color: #fbbf24; color: #fff; }
+    .card.featured .plan-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fbbf24; color: #fff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    }
+    .card.featured .plan-cta:hover {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.5);
+    }
+    .trial-banner {
+      margin-top: 22px; padding: 20px 22px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.12), rgba(2, 132, 199, 0.10));
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .trial-banner h3 { font-size: 1.05rem; color: #fff; margin-bottom: 4px; }
+    .trial-banner p { font-size: 0.9rem; color: #cbd5e1; margin: 0; }
+    .trial-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-size: 0.94rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--green), #15803d); color: #fff;
+      border: 1px solid rgba(34, 197, 94, 0.5); white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.3); transition: 0.2s;
+    }
+    .trial-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(22, 163, 74, 0.45); }
+    .pay-note {
+      text-align: center; margin-top: 14px; padding: 11px 16px;
+      border-radius: 10px; background: var(--bg2);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.89rem; color: #e2e8f0; font-weight: 600;
+    }
+    .trust-note {
+      text-align: center; margin-top: 10px; font-size: 0.85rem; color: var(--muted);
     }
 
     /* What's New panel */
@@ -313,28 +408,65 @@
       </div>
     </section>
     <section id="pricing">
-      <h2 class="sec-title" data-ar="خطة الأسعار" data-en="Pricing">خطة الأسعار</h2>
-      <p class="sec-sub" data-ar="كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID." data-en="Each activation is tied to one independent device via its ID.">كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID.</p>
-      <div class="grid">
+      <h2 class="sec-title" data-ar="خطة الأسعار والتفعيل" data-en="Pricing & Activation Plans">خطة الأسعار والتفعيل</h2>
+      <p class="sec-sub" data-ar="استثمر مرة واحدة ووفّر ساعات الرسم اليدوي — كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID." data-en="Invest once and save hours of manual detailing — each activation is tied to one independent device ID.">استثمر مرة واحدة ووفّر ساعات الرسم اليدوي — كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID.</p>
+      <div class="curr-wrap">
+        <div class="curr-toggle" role="tablist" aria-label="Currency">
+          <button id="currEgpBtn" type="button" class="curr-btn active" onclick="setCurrency('EGP')" data-ar="مصر (EGP)" data-en="Egypt (EGP)">مصر (EGP)</button>
+          <button id="currUsdBtn" type="button" class="curr-btn" onclick="setCurrency('USD')" data-ar="دولي (USD)" data-en="International (USD)">دولي (USD)</button>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:8px">
         <div class="card">
           <div class="card-ico">💻</div>
-          <h3 data-ar="تفعيل جهاز واحد" data-en="Single device">تفعيل جهاز واحد</h3>
-          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="3,000 جنيه" data-en="3,000 EGP">3,000 جنيه</p>
-          <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="للجهاز الواحد" data-en="per device">للجهاز الواحد</p>
+          <h3 data-ar="باقة مشروع (3 شهور)" data-en="Project Plan (3 Months)">باقة مشروع (3 شهور)</h3>
+          <p class="price-gold" data-price="true" data-ar-egp="1,500 جنيه" data-ar-usd="$30" data-en-egp="1,500 EGP" data-en-usd="$30 USD">1,500 جنيه</p>
+          <p class="plan-note" data-price="true" data-ar-egp="لجهاز واحد • 3 شهور (500 جنيه / شهر)" data-ar-usd="لجهاز واحد • 3 شهور ($10 / شهر)" data-en-egp="1 device • 3 months (500 EGP / mo)" data-en-usd="1 device • 3 months ($10 / mo)">لجهاز واحد • 3 شهور (500 جنيه / شهر)</p>
+          <ul class="plan-features">
+            <li data-ar="كل العناصر الإنشائية + الإكسل + BBS" data-en="All structural elements + Excel + BBS">كل العناصر الإنشائية + الإكسل + BBS</li>
+            <li data-ar="مساعد Flash AI المدمج" data-en="Built-in Flash AI assistant">مساعد Flash AI المدمج</li>
+            <li data-ar="التحديثات والدعم الفني طوال المدة" data-en="Updates & technical support included">التحديثات والدعم الفني طوال المدة</li>
+            <li data-ar="بدون تجديد تلقائي إجباري" data-en="No mandatory auto-renewal">بدون تجديد تلقائي إجباري</li>
+          </ul>
+          <a id="ctaQuarter" class="plan-cta" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="اطلب باقة 3 شهور" data-en="Order 3-Month Plan">اطلب باقة 3 شهور</a>
         </div>
-        <div class="card">
-          <div class="card-ico">🖥️</div>
-          <h3 data-ar="تفعيل جهازين" data-en="Two devices">تفعيل جهازين</h3>
-          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
-          <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="للتفعيل الثاني — الجهاز الأول 3,000 جنيه" data-en="second activation — first device 3,000 EGP">للتفعيل الثاني — الجهاز الأول 3,000 جنيه</p>
+        <div class="card featured">
+          <span class="plan-badge" data-ar="⭐ الأكثر طلباً — ادفع مرة واحدة" data-en="⭐ Best Value — One-Time Payment">⭐ الأكثر طلباً — ادفع مرة واحدة</span>
+          <div class="card-ico">🚀</div>
+          <h3 data-ar="تفعيل مدى الحياة" data-en="Lifetime License">تفعيل مدى الحياة</h3>
+          <p class="price-gold" data-price="true" data-ar-egp="3,000 جنيه" data-ar-usd="$60" data-en-egp="3,000 EGP" data-en-usd="$60 USD">3,000 جنيه</p>
+          <p class="plan-note" data-price="true" data-ar-egp="لجهاز واحد • بسعر 6 شهور فقط" data-ar-usd="لجهاز واحد • بسعر 6 شهور فقط" data-en-egp="1 device • Pay once, own it forever" data-en-usd="1 device • Pay once, own it forever">لجهاز واحد • بسعر 6 شهور فقط</p>
+          <ul class="plan-features">
+            <li data-ar="تفعيل دائم لجهاز واحد (بدون تجديد)" data-en="Permanent license for 1 device (no renewal)">تفعيل دائم لجهاز واحد (بدون تجديد)</li>
+            <li data-ar="كل العناصر الإنشائية + 2ASD + الإكسل + BBS" data-en="All elements + 2ASD + Excel + BBS">كل العناصر الإنشائية + 2ASD + الإكسل + BBS</li>
+            <li data-ar="مساعد Flash AI المدمج" data-en="Built-in Flash AI assistant">مساعد Flash AI المدمج</li>
+            <li data-ar="شامل التحديثات والدعم الفني لمدة سنة" data-en="Includes 1 year of updates & support">شامل التحديثات والدعم الفني لمدة سنة</li>
+          </ul>
+          <a id="ctaLifetime" class="plan-cta" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="اطلب التفعيل الدائم الآن" data-en="Get Lifetime License Now">اطلب التفعيل الدائم الآن</a>
         </div>
         <div class="card">
           <div class="card-ico">🏢</div>
-          <h3 data-ar="3 أجهزة أو أكثر" data-en="3 devices or more">3 أجهزة أو أكثر</h3>
-          <p class="price-gold" style="font-size:1.6rem;font-weight:800;margin:10px 0 2px" data-ar="2,500 جنيه" data-en="2,500 EGP">2,500 جنيه</p>
-          <p style="font-size:.9rem;color:#94a3b8;margin:0" data-ar="لكل جهاز" data-en="per device">لكل جهاز</p>
+          <h3 data-ar="باقة المكاتب (3 أجهزة أو أكثر)" data-en="Offices & Teams (3+ Devices)">باقة المكاتب (3 أجهزة أو أكثر)</h3>
+          <p class="price-gold" data-price="true" data-ar-egp="2,500 جنيه" data-ar-usd="$50" data-en-egp="2,500 EGP" data-en-usd="$50 USD">2,500 جنيه</p>
+          <p class="plan-note" data-price="true" data-ar-egp="لكل جهاز (مثال: 3 أجهزة = 7,500 جنيه)" data-ar-usd="لكل جهاز (مثال: 3 أجهزة = $150)" data-en-egp="per device (e.g. 3 devices = 7,500 EGP)" data-en-usd="per device (e.g. 3 devices = $150)">لكل جهاز (مثال: 3 أجهزة = 7,500 جنيه)</p>
+          <ul class="plan-features">
+            <li data-ar="تفعيل دائم لكل جهاز مرتبط بـ ID مستقل" data-en="Permanent license per independent device ID">تفعيل دائم لكل جهاز مرتبط بـ ID مستقل</li>
+            <li data-ar="جلسة تدريب وتشغيل أونلاين للفريق (ساعة)" data-en="1-hour live onboarding & team training">جلسة تدريب وتشغيل أونلاين للفريق (ساعة)</li>
+            <li data-ar="أولوية في الدعم الفني والتجهيز" data-en="Priority support & setup assistance">أولوية في الدعم الفني والتجهيز</li>
+            <li data-ar="تسعير خاص للكميات (5+ أجهزة)" data-en="Custom pricing for 5+ devices">تسعير خاص للكميات (5+ أجهزة)</li>
+          </ul>
+          <a id="ctaOffice" class="plan-cta" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="اطلب عرض للمكتب" data-en="Request Office Quote">اطلب عرض للمكتب</a>
         </div>
       </div>
+      <div class="trial-banner">
+        <div>
+          <h3 data-ar="🚀 لسه متردد قبل التفعيل؟" data-en="🚀 Still deciding before activating?">🚀 لسه متردد قبل التفعيل؟</h3>
+          <p data-ar="جرّب الأداة مجاناً لمدة 3 أيام (مربوطة بالـ ID) أو احجز ديمو لايف 10 دقائق على لوحة من شغلك الفعلي." data-en="Try Flash Reinforcement free for 3 days (ID-locked) or book a 10-minute live demo on your own drawing.">جرّب الأداة مجاناً لمدة 3 أيام (مربوطة بالـ ID) أو احجز ديمو لايف 10 دقائق على لوحة من شغلك الفعلي.</p>
+        </div>
+        <a id="ctaTrial" class="trial-btn" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="اطلب التجربة المجانية عبر واتساب" data-en="Request Free Trial on WhatsApp">اطلب التجربة المجانية عبر واتساب</a>
+      </div>
+      <p class="pay-note" data-ar="💳 طرق الدفع المتاحة: InstaPay • البنك الأهلي المصري • تحويل بنكي دولي (IBAN) — تُرسل بيانات التحويل على واتساب فور تأكيد الباقة والـ ID." data-en="💳 Payment methods: InstaPay • National Bank of Egypt • International Bank Transfer (IBAN) — transfer details are sent on WhatsApp upon confirming your plan &amp; device ID.">💳 طرق الدفع المتاحة: InstaPay • البنك الأهلي المصري • تحويل بنكي دولي (IBAN) — تُرسل بيانات التحويل على واتساب فور تأكيد الباقة والـ ID.</p>
+      <p class="trust-note" data-ar="متوافق مع AutoCAD 2015–2027 (x64) • تفعيل فوري بعد تأكيد الدفع • دعم مباشر عبر واتساب: +20 103 109 3895" data-en="Compatible with AutoCAD 2015–2027 (x64) • Instant activation after payment • Direct WhatsApp support: +20 103 109 3895">متوافق مع AutoCAD 2015–2027 (x64) • تفعيل فوري بعد تأكيد الدفع • دعم مباشر عبر واتساب: +20 103 109 3895</p>
     </section>
   </main>
 
@@ -346,7 +478,9 @@
 
   <script>
     var LANG = "ar";
+    var CURRENCY = "EGP";
     var LATEST_TAG = "v1.7";
+    var WA_NUM = "201031093895";
 
     function applyLang() {
       document.documentElement.lang = LANG;
@@ -357,6 +491,44 @@
         els[i].textContent = els[i].getAttribute("data-" + LANG);
       }
       updateVerLabel();
+      updatePricingUI();
+    }
+
+    function setCurrency(curr) {
+      CURRENCY = curr === "USD" ? "USD" : "EGP";
+      updatePricingUI();
+    }
+
+    function updatePricingUI() {
+      var egpBtn = document.getElementById("currEgpBtn");
+      var usdBtn = document.getElementById("currUsdBtn");
+      if (egpBtn && usdBtn) {
+        egpBtn.classList.toggle("active", CURRENCY === "EGP");
+        usdBtn.classList.toggle("active", CURRENCY === "USD");
+      }
+      var attr = "data-" + LANG + "-" + CURRENCY.toLowerCase();
+      var priceEls = document.querySelectorAll("[data-price='true']");
+      for (var i = 0; i < priceEls.length; i++) {
+        var val = priceEls[i].getAttribute(attr);
+        if (val !== null) priceEls[i].textContent = val;
+      }
+      var isUsd = CURRENCY === "USD";
+      var msgs = LANG === "ar" ? {
+        quarter: "السلام عليكم، عايز أشترك في باقة مشروع (3 شهور — " + (isUsd ? "$30" : "1,500 جنيه") + ") لبرنامج Flash Reinforcement.",
+        lifetime: "السلام عليكم، عايز أطلب تفعيل مدى الحياة (جهاز واحد — " + (isUsd ? "$60" : "3,000 جنيه") + ") لبرنامج Flash Reinforcement.",
+        office: "السلام عليكم، عايز عرض سعر لباقة المكاتب والشركات (3 أجهزة أو أكثر — " + (isUsd ? "$50/جهاز" : "2,500 جنيه/جهاز") + ") لبرنامج Flash Reinforcement.",
+        trial: "السلام عليكم، عايز أطلب التجربة المجانية 3 أيام / ديمو لايف لبرنامج Flash Reinforcement."
+      } : {
+        quarter: "Hello, I would like to order the 3-Month Project Plan (" + (isUsd ? "$30 USD" : "1,500 EGP") + ") for Flash Reinforcement.",
+        lifetime: "Hello, I would like to order the Lifetime License (" + (isUsd ? "$60 USD" : "3,000 EGP") + ") for Flash Reinforcement.",
+        office: "Hello, I would like an Office/Team quote for 3+ devices (" + (isUsd ? "$50 USD/device" : "2,500 EGP/device") + ") of Flash Reinforcement.",
+        trial: "Hello, I would like to request a 3-day free trial / live demo of Flash Reinforcement."
+      };
+      var map = { ctaQuarter: msgs.quarter, ctaLifetime: msgs.lifetime, ctaOffice: msgs.office, ctaTrial: msgs.trial };
+      for (var id in map) {
+        var el = document.getElementById(id);
+        if (el) el.href = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(map[id]);
+      }
     }
 
     function updateVerLabel() {
@@ -368,6 +540,7 @@
 
     function toggleLang() {
       LANG = LANG === "ar" ? "en" : "ar";
+      CURRENCY = LANG === "en" ? "USD" : "EGP";
       applyLang();
     }
 
@@ -428,6 +601,7 @@
         .catch(function() {});
     }
 
+    updatePricingUI();
     loadLatestRelease();
   </script>
 </body>
