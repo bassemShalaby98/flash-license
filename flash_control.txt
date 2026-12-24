@@ -1,6 +1,6 @@
 FLASHCTL1
-# generated 2026-12-21
-#UPD_FREE|1.9|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|تحديث. V1.8  اداة flash AI + امكانية التحكم فى عمل  تهبيطات فى الكمرات
+# generated 2026-12-24
+#UPD_FREE|1.9|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|تحديث V1.9: إضافة أمر التسليح الإضافي SLABADD ودعمه في Flash AI + تحديث كود الفلات سلاب v79 + تحسينات الدروب بانل والـ Taper
 5F96-7CB1-3A45-B6F1-5A0E|E|20261224|3624-6D95-75B1-CBB7-114F
 B24D-92D0-1BFF-0AAE-C21E|E|99991231|2B1E-FA5B-4105-B4E8-4691
 2755-476F-F272-24FC-14BB|E|99991231|569D-5093-C5B9-5C8F-C4C5
