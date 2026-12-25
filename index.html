@@ -395,26 +395,6 @@
         <span data-ar="المتصفح لا يدعم تشغيل الفيديو." data-en="Your browser does not support the video.">المتصفح لا يدعم تشغيل الفيديو.</span>
       </video>
     </section>
-    <section id="download" style="text-align: center">
-      <div class="dl-panel">
-        <div class="dl-buttons">
-          <a id="dlBtn" class="btn-primary" href="https://github.com/bassemShalaby98/flash-license/releases/latest" target="_blank" rel="noopener">
-            <span>⬇</span>
-            <span id="dlBtnTxt" data-ar="تحميل أحدث إصدار الآن" data-en="Download Latest Installer">تحميل أحدث إصدار الآن</span>
-          </a>
-        </div>
-
-        <div class="meta-row">
-          <span><strong data-ar="الملف:" data-en="File:">الملف:</strong> <span id="assetName">Flash_Reinforcement_Setup_AllInOne.exe</span></span>
-          <span><strong data-ar="الحجم:" data-en="Size:">الحجم:</strong> <span id="assetSize">—</span></span>
-          <span><strong data-ar="التاريخ:" data-en="Updated:">التاريخ:</strong> <span id="assetDate">—</span></span>
-          <span><strong data-ar="التوافق:" data-en="AutoCAD:">التوافق:</strong> AutoCAD 2015 – 2027 (x64)</span>
-        </div>
-
-        <button id="notesBtn" class="notes-toggle" style="display:none" onclick="toggleNotes()" data-ar="عرض ملاحظات الإصدار ▼" data-en="Show Release Notes ▼">عرض ملاحظات الإصدار ▼</button>
-        <div id="releaseNotes" class="release-notes"></div>
-      </div>
-    </section>
     <section id="pricing">
       <h2 class="sec-title" data-ar="خطة الأسعار والتفعيل" data-en="Pricing & Activation Plans">خطة الأسعار والتفعيل</h2>
       <p class="sec-sub" data-ar="استثمر مرة واحدة ووفّر ساعات الرسم اليدوي — كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID." data-en="Invest once and save hours of manual detailing — each activation is tied to one independent device ID.">استثمر مرة واحدة ووفّر ساعات الرسم اليدوي — كل تفعيل مرتبط بجهاز واحد مستقل عن طريق الـ ID.</p>
@@ -471,7 +451,7 @@
           <p data-ar="حمّل الأداة وفعّل التجربة مباشرة على جهازك لتختبر أي 25 أمر على لوحاتك الفعلية قبل الشراء — بدون أي التزام." data-en="Download the suite and activate the trial right on your PC to test any 25 commands on your real drawings before buying.">حمّل الأداة وفعّل التجربة مباشرة على جهازك لتختبر أي 25 أمر على لوحاتك الفعلية قبل الشراء — بدون أي التزام.</p>
         </div>
         <div class="trial-actions">
-          <a class="trial-btn" href="#download" data-ar="⬇ حمّل وابدأ التجربة الآن" data-en="⬇ Download &amp; Start Free Trial">⬇ حمّل وابدأ التجربة الآن</a>
+          <a class="trial-btn" href="https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip" target="_blank" rel="noopener" data-ar="⬇ حمّل وابدأ التجربة الآن" data-en="⬇ Download &amp; Start Free Trial">⬇ حمّل وابدأ التجربة الآن</a>
           <a id="ctaTrial" class="trial-btn-sec" href="https://wa.me/201031093895" target="_blank" rel="noopener" data-ar="استفسر عبر واتساب" data-en="Ask on WhatsApp">استفسر عبر واتساب</a>
         </div>
       </div>
@@ -554,16 +534,6 @@
       applyLang();
     }
 
-    function toggleNotes() {
-      var box = document.getElementById("releaseNotes");
-      var btn = document.getElementById("notesBtn");
-      var open = box.style.display === "block";
-      box.style.display = open ? "none" : "block";
-      btn.textContent = open
-        ? (LANG === "ar" ? "عرض ملاحظات الإصدار ▼" : "Show Release Notes ▼")
-        : (LANG === "ar" ? "إخفاء ملاحظات الإصدار ▲" : "Hide Release Notes ▲");
-    }
-
     function loadLatestRelease() {
       var url = "https://api.github.com/repos/bassemShalaby98/flash-license/releases/latest";
       fetch(url)
@@ -573,39 +543,6 @@
           if (data.tag_name) {
             if (/^v\d/.test(data.tag_name)) LATEST_TAG = data.tag_name;
             updateVerLabel();
-          }
-          if (data.published_at) {
-            document.getElementById("assetDate").textContent = data.published_at.slice(0, 10);
-          }
-          var assets = data.assets || [];
-          var picked = null;
-          for (var i = 0; i < assets.length; i++) {
-            var nm = (assets[i].name || "").toLowerCase();
-            if (nm.endsWith(".exe")) { picked = assets[i]; break; }
-          }
-          if (!picked) {
-            for (var j = 0; j < assets.length; j++) {
-              var nm2 = (assets[j].name || "").toLowerCase();
-              if (nm2.endsWith(".zip") || nm2.endsWith(".rar")) { picked = assets[j]; break; }
-            }
-          }
-          if (picked) {
-            document.getElementById("dlBtn").href = picked.browser_download_url;
-            document.getElementById("assetName").textContent = picked.name;
-            // Release date never changes when the file is re-uploaded; show the file's own upload date (Cairo time)
-            if (picked.updated_at) {
-              document.getElementById("assetDate").textContent =
-                new Date(picked.updated_at).toLocaleDateString("sv-SE", { timeZone: "Africa/Cairo" });
-            }
-            if (picked.size) {
-              document.getElementById("assetSize").textContent = (picked.size / (1024 * 1024)).toFixed(2) + " MB";
-            }
-          } else if (data.html_url) {
-            document.getElementById("dlBtn").href = data.html_url;
-          }
-          if (data.body && data.body.trim()) {
-            document.getElementById("releaseNotes").textContent = data.body.trim();
-            document.getElementById("notesBtn").style.display = "inline-block";
           }
         })
         .catch(function() {});
