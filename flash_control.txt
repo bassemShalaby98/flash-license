@@ -1,6 +1,6 @@
 FLASHCTL1
-# generated 2026-12-30
-#UPD_FREE|2.2|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|تحديثV2.2: اضافة امر تسليح اللبشة
+# generated 2026-12-31
+#UPD_FREE|2.3|https://github.com/bassemShalaby98/flash-license/releases/download/v-latest/Flash_Reinforcement_Setup.zip|تحديثV2.3: اضافة امر تسليح كمرات الهولوبلوك
 5F96-7CB1-3A45-B6F1-5A0E|E|20271225|8457-B66A-E5B0-224D-C163
 87D2-9E02-B9BB-2ED3-6723|S|20261224|D238-89D7-9329-4FAA-0E96
 B24D-92D0-1BFF-0AAE-C21E|E|99991231|2B1E-FA5B-4105-B4E8-4691
